@@ -23,6 +23,15 @@ The application is built as a simple static website using vanilla HTML, CSS, and
 - ✅ Generated 4 custom anime backgrounds (morning cherry blossom, afternoon sunny, evening sunset, night starry sky)
 - ✅ Background transitions smoothly every minute to match current time
 - ✅ Uses client's local timezone for accurate time-based theming
+- ✅ **Enhanced Metadata Display**: Added 8 new metadata fields for comprehensive image information
+  - Orientasi gambar (Landscape/Portrait/Square)
+  - Color Depth (24-bit, 32-bit Alpha, 8-bit)
+  - Pixel Density (PPI estimation)
+  - Load Time (real-time measurement)
+  - Bandwidth usage (KB/s)
+  - Color Space (RGB, RGBA, sRGB)
+  - Direct URL (full image link)
+  - Quality rating with star indicators (⭐⭐⭐)
 
 # User Preferences
 

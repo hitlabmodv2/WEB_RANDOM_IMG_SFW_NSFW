@@ -115,7 +115,7 @@ function getAspectRatio(width, height) {
     return `${ratioW}:${ratioH}`;
 }
 
-async function updateMetadata(imageUrl, category) {
+async function updateMetadata(imageUrl, category, loadStartTime) {
     const img = document.getElementById('animeImage');
     const now = new Date();
     const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
@@ -129,6 +129,10 @@ async function updateMetadata(imageUrl, category) {
     const aspectRatio = getAspectRatio(width, height);
     const resolutionClass = getResolutionClass(width, height);
     
+    const orientation = width > height ? 'Landscape 🖼️' : width < height ? 'Portrait 📱' : 'Square ⬛';
+    
+    const loadTime = loadStartTime ? ((Date.now() - loadStartTime) / 1000).toFixed(2) : '0.00';
+    
     document.getElementById('imageDimensions').textContent = `${width} × ${height} px`;
     document.getElementById('fileSize').textContent = 'Memuat...';
     document.getElementById('imageCategory').textContent = category.toUpperCase();
@@ -136,6 +140,9 @@ async function updateMetadata(imageUrl, category) {
     document.getElementById('megapixels').textContent = `${megapixels} MP`;
     document.getElementById('aspectRatio').textContent = aspectRatio;
     document.getElementById('resolutionClass').textContent = resolutionClass;
+    document.getElementById('orientation').textContent = orientation;
+    document.getElementById('loadTime').textContent = `${loadTime}s`;
+    document.getElementById('imageUrl').textContent = imageUrl;
     
     const sizeData = await getActualFileSize(imageUrl);
     let actualFileSize = 0;
@@ -159,11 +166,26 @@ async function updateMetadata(imageUrl, category) {
     const fileTypeDisplay = fileInfo.animated ? `${fileInfo.type} (Animated)` : fileInfo.type;
     document.getElementById('fileType').textContent = fileTypeDisplay;
     
+    let colorDepth = '24-bit';
+    if (fileInfo.type === 'PNG') colorDepth = '32-bit (Alpha)';
+    if (fileInfo.type === 'GIF') colorDepth = '8-bit';
+    document.getElementById('colorDepth').textContent = colorDepth;
+    
     const compressionRatio = getCompressionRatio(actualFileSize, width, height);
     document.getElementById('compression').textContent = `${compressionRatio}%`;
     
     const pixelDensity = Math.sqrt(width * height) / 100;
-    document.getElementById('quality').textContent = pixelDensity > 15 ? 'Tinggi' : pixelDensity > 10 ? 'Sedang' : 'Standar';
+    const qualityText = pixelDensity > 15 ? 'Tinggi ⭐⭐⭐' : pixelDensity > 10 ? 'Sedang ⭐⭐' : 'Standar ⭐';
+    document.getElementById('quality').textContent = qualityText;
+    
+    const ppi = Math.round(Math.sqrt(width * height) / 10);
+    document.getElementById('pixelDensity').textContent = `~${ppi} PPI`;
+    
+    const bandwidthKbps = loadTime > 0 ? ((actualFileSize / 1024) / parseFloat(loadTime)).toFixed(1) : '0';
+    document.getElementById('bandwidth').textContent = `${bandwidthKbps} KB/s`;
+    
+    const colorSpace = fileInfo.type === 'JPEG' ? 'RGB (sRGB)' : fileInfo.type === 'PNG' ? 'RGBA' : 'RGB';
+    document.getElementById('colorSpace').textContent = colorSpace;
     
     document.getElementById('metadataSection').classList.add('show');
 }
@@ -211,6 +233,8 @@ async function loadNewImage() {
     imageWrapper.classList.remove('show');
     metadataSection.classList.remove('show');
     
+    const loadStartTime = Date.now();
+    
     try {
         const dropdown = document.getElementById('categoryDropdown');
         const selectedCategory = dropdown.value;
@@ -231,7 +255,7 @@ async function loadNewImage() {
         animeImage.onload = () => {
             loader.style.display = 'none';
             imageWrapper.classList.add('show');
-            updateMetadata(data.url, categoryToUse);
+            updateMetadata(data.url, categoryToUse, loadStartTime);
         };
         
         animeImage.src = data.url;

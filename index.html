@@ -52,6 +52,47 @@
                     <span>Buka & Download</span>
                 </button>
                 <p class="download-hint">Klik tombol untuk membuka gambar, lalu klik kanan dan pilih "Save Image As..." untuk download</p>
+                
+                <button class="tutorial-btn" id="tutorialBtn">
+                    <span class="icon">📱</span>
+                    <span>Tutorial Download</span>
+                    <span class="arrow">▼</span>
+                </button>
+                
+                <div class="tutorial-content" id="tutorialContent">
+                    <div class="tutorial-grid">
+                        <div class="tutorial-item">
+                            <div class="tutorial-icon">💻</div>
+                            <div class="tutorial-title">PC / Laptop</div>
+                            <div class="tutorial-steps">
+                                <p>1. Klik tombol "Buka & Download"</p>
+                                <p>2. Klik kanan pada gambar</p>
+                                <p>3. Pilih "Save Image As..."</p>
+                                <p>4. Pilih lokasi & save</p>
+                            </div>
+                        </div>
+                        <div class="tutorial-item">
+                            <div class="tutorial-icon">📱</div>
+                            <div class="tutorial-title">Android</div>
+                            <div class="tutorial-steps">
+                                <p>1. Klik tombol "Buka & Download"</p>
+                                <p>2. Tahan gambar (long press)</p>
+                                <p>3. Pilih "Download image"</p>
+                                <p>4. Cek folder Download</p>
+                            </div>
+                        </div>
+                        <div class="tutorial-item">
+                            <div class="tutorial-icon">📲</div>
+                            <div class="tutorial-title">iPhone / iPad</div>
+                            <div class="tutorial-steps">
+                                <p>1. Klik tombol "Buka & Download"</p>
+                                <p>2. Tahan gambar (long press)</p>
+                                <p>3. Pilih "Add to Photos"</p>
+                                <p>4. Cek app Photos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -88,12 +129,36 @@
                         <div class="metadata-value" id="aspectRatio">-</div>
                     </div>
                     <div class="metadata-item">
+                        <div class="metadata-label">🔄 Orientasi</div>
+                        <div class="metadata-value" id="orientation">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">🎨 Color Depth</div>
+                        <div class="metadata-value" id="colorDepth">-</div>
+                    </div>
+                    <div class="metadata-item">
                         <div class="metadata-label">⚡ Kompresi</div>
                         <div class="metadata-value" id="compression">-</div>
                     </div>
                     <div class="metadata-item">
                         <div class="metadata-label">✨ Kualitas</div>
                         <div class="metadata-value" id="quality">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">📡 Pixel Density</div>
+                        <div class="metadata-value" id="pixelDensity">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">⏱️ Load Time</div>
+                        <div class="metadata-value" id="loadTime">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">📶 Bandwidth</div>
+                        <div class="metadata-value" id="bandwidth">-</div>
+                    </div>
+                    <div class="metadata-item">
+                        <div class="metadata-label">🌈 Color Space</div>
+                        <div class="metadata-value" id="colorSpace">-</div>
                     </div>
                     <div class="metadata-item">
                         <div class="metadata-label">🔗 Kategori</div>
@@ -103,8 +168,18 @@
                         <div class="metadata-label">📅 Dimuat Pada</div>
                         <div class="metadata-value" id="loadDate">-</div>
                     </div>
-                    <div class="metadata-item">
-                        <div class="metadata-label">🌐 Sumber</div>
+                    <div class="metadata-item full-width">
+                        <div class="metadata-label">🔗 Direct URL</div>
+                        <div class="metadata-url-container">
+                            <div class="metadata-value metadata-url" id="imageUrl">-</div>
+                            <button class="copy-url-btn" id="copyUrlBtn">
+                                <span class="icon">📋</span>
+                                <span class="copy-text">Salin</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="metadata-item full-width">
+                        <div class="metadata-label">🌐 Sumber CDN</div>
                         <div class="metadata-value" id="imageSource">waifu.pics</div>
                     </div>
                 </div>
