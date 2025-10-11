@@ -37,6 +37,10 @@ The application is built as a simple static website using vanilla HTML, CSS, and
   - Added toggle functionality for tutorial download button (PC/Laptop/Android/iPhone)
   - Implemented copy URL button with visual feedback in metadata section
   - Copy button changes color and shows "Tersalin!" when URL is copied successfully
+  - Reorganized layout: moved "Info Gambar" button inside image box for cleaner UI
+  - All control buttons (Download, Tutorial, Info) now unified in same container
+  - Updated Info Gambar button styling to match Tutorial button design
+  - Improved spacing and visual consistency across all buttons
 
 # User Preferences
 
