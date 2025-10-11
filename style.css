@@ -242,6 +242,15 @@ header .subtitle {
     font-size: 1.2rem;
 }
 
+.download-hint {
+    font-size: 0.75rem;
+    opacity: 0.85;
+    text-align: center;
+    margin-top: 8px;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
 .metadata-section {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
@@ -465,6 +474,11 @@ footer {
 
     .image-wrapper img {
         margin-bottom: 12px;
+    }
+
+    .download-hint {
+        font-size: 0.7rem;
+        margin-top: 6px;
     }
 
     .category-selector label {

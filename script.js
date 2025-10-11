@@ -238,32 +238,24 @@ document.getElementById('categoryDropdown').addEventListener('change', loadNewIm
 document.getElementById('refreshBtn').addEventListener('click', loadNewImage);
 document.getElementById('spoilerBtn').addEventListener('click', toggleMetadata);
 
-document.getElementById('downloadBtn').addEventListener('click', async function() {
+document.getElementById('downloadBtn').addEventListener('click', function() {
     const img = document.getElementById('animeImage');
     const imageUrl = img.src;
     
     if (!imageUrl) return;
     
-    try {
-        const response = await fetch(imageUrl);
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.style.display = 'none';
-        a.href = url;
-        
-        const filename = `anime_${currentCategory}_${Date.now()}.${currentFileExtension}`;
-        a.download = filename;
-        
-        document.body.appendChild(a);
-        a.click();
-        
-        window.URL.revokeObjectURL(url);
+    const a = document.createElement('a');
+    a.href = imageUrl;
+    a.download = `anime_${currentCategory}_${Date.now()}.${currentFileExtension}`;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    
+    document.body.appendChild(a);
+    a.click();
+    
+    setTimeout(() => {
         document.body.removeChild(a);
-    } catch (error) {
-        console.error('Error downloading image:', error);
-        alert('❌ Gagal mendownload gambar. Coba lagi!');
-    }
+    }, 100);
 });
 
 const scrollTopBtn = document.getElementById('scrollTopBtn');
