@@ -61,11 +61,10 @@ Preferred communication style: Simple, everyday language.
 - Shows file format, category, load date, and source information
 
 **Download Functionality**
-- Download button appears below each loaded image
-- Automatically saves images with descriptive filenames (category + timestamp)
-- Accurate file extension detection from MIME type (prevents corrupt downloads)
-- Supports all formats: GIF, PNG, JPG/JPEG, WEBP
-- Uses blob/URL system to handle cross-origin image downloads
+- Download button appears below each loaded image with clear instructions
+- Opens image in new tab for easy manual download (right-click → Save Image As)
+- Button text: "Buka & Download" with helpful hint below
+- Due to CORS restrictions from waifu.pics CDN, auto-download is not possible without backend proxy
 - Responsive design optimized for mobile devices
 - Gradient blue styling consistent with UI theme
 
