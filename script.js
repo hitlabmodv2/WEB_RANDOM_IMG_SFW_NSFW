@@ -1,6 +1,7 @@
 let currentMode = 'sfw';
 let currentCategory = '';
 let isMetadataOpen = false;
+let currentFileExtension = 'jpg';
 
 const categories = {
     sfw: ['waifu', 'neko', 'shinobu', 'megumin', 'bully', 'cuddle', 'cry', 'hug', 'awoo', 'kiss', 'lick', 'pat', 'smug', 'bonk', 'yeet', 'blush', 'smile', 'wave', 'highfive', 'handhold', 'nom', 'bite', 'glomp', 'slap', 'kill', 'kick', 'happy', 'wink', 'poke', 'dance', 'cringe'],
@@ -34,13 +35,40 @@ async function getActualFileSize(url) {
     try {
         const response = await fetch(url, { method: 'HEAD' });
         const contentLength = response.headers.get('content-length');
+        const contentType = response.headers.get('content-type');
         if (contentLength) {
-            return parseInt(contentLength);
+            return {
+                size: parseInt(contentLength),
+                mimeType: contentType
+            };
         }
     } catch (error) {
         console.log('Tidak dapat mengambil ukuran file, menggunakan estimasi');
     }
     return null;
+}
+
+function getMimeTypeInfo(mimeType, extension) {
+    if (mimeType) {
+        if (mimeType.includes('gif')) return { type: 'GIF', extension: 'gif', animated: true };
+        if (mimeType.includes('png')) return { type: 'PNG', extension: 'png', animated: false };
+        if (mimeType.includes('jpeg') || mimeType.includes('jpg')) return { type: 'JPEG', extension: 'jpg', animated: false };
+        if (mimeType.includes('webp')) return { type: 'WEBP', extension: 'webp', animated: false };
+    }
+    
+    const ext = extension ? extension.toLowerCase().replace(/[^a-z0-9]/g, '') : 'jpg';
+    if (ext === 'gif') return { type: 'GIF', extension: 'gif', animated: true };
+    if (ext === 'png') return { type: 'PNG', extension: 'png', animated: false };
+    if (ext === 'jpg' || ext === 'jpeg') return { type: 'JPEG', extension: 'jpg', animated: false };
+    if (ext === 'webp') return { type: 'WEBP', extension: 'webp', animated: false };
+    
+    return { type: extension.toUpperCase(), extension: ext || 'jpg', animated: false };
+}
+
+function getCompressionRatio(fileSize, width, height) {
+    const uncompressedSize = width * height * 3;
+    const ratio = ((1 - (fileSize / uncompressedSize)) * 100);
+    return ratio > 0 ? ratio.toFixed(1) : '0';
 }
 
 function getResolutionClass(width, height) {
@@ -73,9 +101,7 @@ async function updateMetadata(imageUrl, category) {
     const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
     const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     
-    const fileExtension = imageUrl.split('.').pop().split('?')[0].toUpperCase();
-    const fileType = fileExtension || 'JPG';
-    
+    const fileExtension = imageUrl.split('.').pop().split('?')[0];
     const width = img.naturalWidth || img.width;
     const height = img.naturalHeight || img.height;
     
@@ -85,23 +111,39 @@ async function updateMetadata(imageUrl, category) {
     
     document.getElementById('imageDimensions').textContent = `${width} × ${height} px`;
     document.getElementById('fileSize').textContent = 'Memuat...';
-    document.getElementById('fileType').textContent = fileType;
     document.getElementById('imageCategory').textContent = category.toUpperCase();
     document.getElementById('loadDate').textContent = `${dateStr} ${timeStr}`;
     document.getElementById('megapixels').textContent = `${megapixels} MP`;
     document.getElementById('aspectRatio').textContent = aspectRatio;
     document.getElementById('resolutionClass').textContent = resolutionClass;
     
-    const actualSize = await getActualFileSize(imageUrl);
-    if (actualSize) {
-        document.getElementById('fileSize').textContent = formatFileSize(actualSize);
+    const sizeData = await getActualFileSize(imageUrl);
+    let actualFileSize = 0;
+    let mimeType = null;
+    
+    if (sizeData && sizeData.size) {
+        actualFileSize = sizeData.size;
+        mimeType = sizeData.mimeType;
+        document.getElementById('fileSize').textContent = formatFileSize(actualFileSize);
     } else {
         const estimatedSize = Math.round((width * height * 0.3) / 1024);
+        actualFileSize = estimatedSize * 1024;
         const fileSizeEstimate = estimatedSize > 1024 ? 
             `~${(estimatedSize / 1024).toFixed(1)} MB` : 
             `~${estimatedSize} KB`;
         document.getElementById('fileSize').textContent = fileSizeEstimate;
     }
+    
+    const fileInfo = getMimeTypeInfo(mimeType, fileExtension);
+    currentFileExtension = fileInfo.extension;
+    const fileTypeDisplay = fileInfo.animated ? `${fileInfo.type} (Animated)` : fileInfo.type;
+    document.getElementById('fileType').textContent = fileTypeDisplay;
+    
+    const compressionRatio = getCompressionRatio(actualFileSize, width, height);
+    document.getElementById('compression').textContent = `${compressionRatio}%`;
+    
+    const pixelDensity = Math.sqrt(width * height) / 100;
+    document.getElementById('quality').textContent = pixelDensity > 15 ? 'Tinggi' : pixelDensity > 10 ? 'Sedang' : 'Standar';
     
     document.getElementById('metadataSection').classList.add('show');
 }
@@ -125,6 +167,20 @@ function updateDateTime() {
     document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
 }
 
+function updateCategoryDropdown() {
+    const dropdown = document.getElementById('categoryDropdown');
+    const categoryList = categories[currentMode];
+    
+    dropdown.innerHTML = '<option value="random">🎲 Random</option>';
+    
+    categoryList.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+        dropdown.appendChild(option);
+    });
+}
+
 async function loadNewImage() {
     const loader = document.getElementById('loader');
     const imageWrapper = document.getElementById('imageWrapper');
@@ -136,17 +192,26 @@ async function loadNewImage() {
     metadataSection.classList.remove('show');
     
     try {
-        const categoryList = categories[currentMode];
-        const randomCategory = categoryList[Math.floor(Math.random() * categoryList.length)];
-        currentCategory = randomCategory;
+        const dropdown = document.getElementById('categoryDropdown');
+        const selectedCategory = dropdown.value;
         
-        const response = await fetch(`https://api.waifu.pics/${currentMode}/${randomCategory}`);
+        let categoryToUse;
+        if (selectedCategory === 'random') {
+            const categoryList = categories[currentMode];
+            categoryToUse = categoryList[Math.floor(Math.random() * categoryList.length)];
+        } else {
+            categoryToUse = selectedCategory;
+        }
+        
+        currentCategory = categoryToUse;
+        
+        const response = await fetch(`https://api.waifu.pics/${currentMode}/${categoryToUse}`);
         const data = await response.json();
         
         animeImage.onload = () => {
             loader.style.display = 'none';
             imageWrapper.classList.add('show');
-            updateMetadata(data.url, randomCategory);
+            updateMetadata(data.url, categoryToUse);
         };
         
         animeImage.src = data.url;
@@ -164,10 +229,12 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         currentMode = this.dataset.mode;
+        updateCategoryDropdown();
         loadNewImage();
     });
 });
 
+document.getElementById('categoryDropdown').addEventListener('change', loadNewImage);
 document.getElementById('refreshBtn').addEventListener('click', loadNewImage);
 document.getElementById('spoilerBtn').addEventListener('click', toggleMetadata);
 
@@ -185,7 +252,7 @@ document.getElementById('downloadBtn').addEventListener('click', async function(
         a.style.display = 'none';
         a.href = url;
         
-        const filename = `anime_${currentCategory}_${Date.now()}.${imageUrl.split('.').pop().split('?')[0]}`;
+        const filename = `anime_${currentCategory}_${Date.now()}.${currentFileExtension}`;
         a.download = filename;
         
         document.body.appendChild(a);
@@ -219,4 +286,5 @@ scrollTopBtn.addEventListener('click', () => {
 updateDateTime();
 setInterval(updateDateTime, 1000);
 
+updateCategoryDropdown();
 loadNewImage();

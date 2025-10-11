@@ -1,0 +1,110 @@
+# Overview
+
+This is an Anime Gallery web application that displays random anime images from an external API. The application allows users to browse anime images in two modes: SFW (Safe For Work) and NSFW (Not Safe For Work), with various category options for each mode. Users can refresh to get new images, view comprehensive metadata about the displayed images, and download images to their device.
+
+The application is built as a simple static website using vanilla HTML, CSS, and JavaScript, with no backend or database requirements. It's designed to be lightweight and served using a simple HTTP server.
+
+# Recent Changes
+
+**October 11, 2025**
+- ✅ Added accurate file size detection using HTTP HEAD requests with fallback to estimation
+- ✅ Enhanced metadata display with Resolution Class (8K, 4K, 2K, Full HD, HD, SD)
+- ✅ Added Megapixels calculation for image quality indicator
+- ✅ Added Aspect Ratio detection (16:9, 4:3, 1:1, etc.)
+- ✅ Implemented download button with gradient styling, responsive for mobile devices
+- ✅ Added favicon for browser tab customization
+- ✅ Improved mobile responsiveness for all new features
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+
+**Single Page Application (SPA) Design**
+- The application uses vanilla JavaScript without any frontend framework
+- DOM manipulation is handled through native JavaScript APIs
+- State management is done through simple global variables (`currentMode`, `currentCategory`, `isMetadataOpen`)
+- Event-driven architecture for user interactions (mode switching, image refresh, downloads)
+
+**Responsive Design**
+- Mobile-first approach with a max-width container (500px)
+- Uses CSS flexbox for layout
+- Gradient background with glassmorphism effects (backdrop-filter blur)
+- Animations for smooth user experience (fadeIn, fadeInDown)
+
+## External API Integration
+
+**Anime Image API**
+- The application consumes an external anime image API (implementation details in script.js)
+- Supports two modes: SFW and NSFW with different category sets
+- Categories include: waifu, neko, shinobu, megumin, etc. for SFW mode
+- Categories include: waifu, neko, trap, blowjob for NSFW mode
+
+**Image Metadata System**
+- Attempts to fetch actual file size using HTTP HEAD requests (with fallback to estimation if CORS blocked)
+- Calculates resolution classification (8K UHD, 4K UHD, 2K QHD, Full HD, HD, SD)
+- Displays megapixels for image quality indication
+- Shows aspect ratio (16:9, 4:3, 1:1, 21:9, or custom ratios)
+- Provides collapsible metadata display with spoiler functionality
+- Shows file format, category, load date, and source information
+
+**Download Functionality**
+- Download button appears below each loaded image
+- Automatically saves images with descriptive filenames (category + timestamp)
+- Uses blob/URL system to handle cross-origin image downloads
+- Responsive design optimized for mobile devices
+- Gradient blue styling consistent with UI theme
+
+## Static File Serving
+
+**Simple HTTP Server Approach**
+- Uses the `serve` npm package for static file serving
+- Configured to run on a dynamic PORT (environment variable)
+- No build process or compilation required
+- Direct serving of HTML, CSS, and JavaScript files
+
+**Rationale**: This architecture was chosen for simplicity and ease of deployment. A static site with API consumption is sufficient for the gallery functionality, avoiding unnecessary complexity of backend infrastructure. The serve package provides a production-ready static file server with minimal configuration.
+
+## Asset Management
+
+**Favicon Support**
+- Standard favicon.jpg for browser tabs
+- Apple touch icon support for iOS devices
+- Images stored in root directory for easy access
+
+# External Dependencies
+
+## NPM Packages
+
+**serve (v14.2.1)**
+- Purpose: Static file HTTP server
+- Used for: Serving HTML, CSS, JS, and image assets
+- Configuration: Runs on dynamic PORT with fallback to 3000 for development
+
+## External APIs
+
+**Anime Image API**
+- Purpose: Source of random anime images
+- Categories: Multiple SFW and NSFW categories
+- Response format: Image URLs with metadata
+- CORS: Must support cross-origin requests from the frontend
+
+## Runtime Requirements
+
+**Node.js >= 18.0.0**
+- Required for running the serve package
+- Specified in package.json engines field
+
+## Browser APIs
+
+**Fetch API**
+- Used for: API requests and HEAD requests for file size
+- Required for: Image loading and metadata retrieval
+
+**DOM APIs**
+- Used for: Dynamic content updates and user interactions
+- classList manipulation for UI state changes
+- Event listeners for user actions
