@@ -24,6 +24,15 @@ The application is built as a simple static website using vanilla HTML, CSS, and
 
 Preferred communication style: Simple, everyday language.
 
+## GitHub Integration Note
+- User declined to use Replit's GitHub connector integration
+- GitHub credentials are stored manually in Replit Secrets:
+  - Username: hitlabmodv2
+  - Token: GITHUB_PERSONAL_ACCESS_TOKEN (environment variable)
+- Repository: https://github.com/hitlabmodv2/WEB_RANDOM_IMG_SFW_NSFW.git
+- Branch: main
+- Note: Due to Replit's git lock restrictions, manual git operations via shell are not permitted. User should use Replit's Git pane UI for git operations.
+
 # System Architecture
 
 ## Frontend Architecture
