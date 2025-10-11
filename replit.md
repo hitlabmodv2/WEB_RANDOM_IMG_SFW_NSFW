@@ -11,7 +11,12 @@ The application is built as a simple static website using vanilla HTML, CSS, and
 - ✅ Enhanced metadata display with Resolution Class (8K, 4K, 2K, Full HD, HD, SD)
 - ✅ Added Megapixels calculation for image quality indicator
 - ✅ Added Aspect Ratio detection (16:9, 4:3, 1:1, etc.)
+- ✅ Added Compression Ratio and Quality indicators to metadata
 - ✅ Implemented download button with gradient styling, responsive for mobile devices
+- ✅ Fixed download bug - now uses accurate file extensions from MIME type (GIF, PNG, JPG, WEBP)
+- ✅ Added category selector dropdown with all waifu.pics categories (31 SFW, 4 NSFW)
+- ✅ Category selector updates dynamically when switching between SFW/NSFW modes
+- ✅ Added "Random" option to get random category images
 - ✅ Added favicon for browser tab customization
 - ✅ Improved mobile responsiveness for all new features
 
@@ -45,18 +50,33 @@ Preferred communication style: Simple, everyday language.
 
 **Image Metadata System**
 - Attempts to fetch actual file size using HTTP HEAD requests (with fallback to estimation if CORS blocked)
+- Detects file type from MIME type for accurate format identification (GIF, PNG, JPEG, WEBP)
+- Shows "Animated" indicator for GIF files
 - Calculates resolution classification (8K UHD, 4K UHD, 2K QHD, Full HD, HD, SD)
 - Displays megapixels for image quality indication
 - Shows aspect ratio (16:9, 4:3, 1:1, 21:9, or custom ratios)
+- Displays compression ratio percentage
+- Shows quality indicator (Tinggi, Sedang, Standar)
 - Provides collapsible metadata display with spoiler functionality
 - Shows file format, category, load date, and source information
 
 **Download Functionality**
 - Download button appears below each loaded image
 - Automatically saves images with descriptive filenames (category + timestamp)
+- Accurate file extension detection from MIME type (prevents corrupt downloads)
+- Supports all formats: GIF, PNG, JPG/JPEG, WEBP
 - Uses blob/URL system to handle cross-origin image downloads
 - Responsive design optimized for mobile devices
 - Gradient blue styling consistent with UI theme
+
+**Category Selector**
+- Dropdown to select specific anime categories
+- SFW mode: 31 categories (waifu, neko, shinobu, megumin, bully, cuddle, cry, hug, awoo, kiss, lick, pat, smug, bonk, yeet, blush, smile, wave, highfive, handhold, nom, bite, glomp, slap, kill, kick, happy, wink, poke, dance, cringe)
+- NSFW mode: 4 categories (waifu, neko, trap, blowjob)
+- "Random" option to get images from random categories
+- Auto-updates when switching between SFW/NSFW modes
+- Mobile-optimized with custom arrow icon
+- Smooth transitions and hover effects
 
 ## Static File Serving
 
