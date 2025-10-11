@@ -30,7 +30,44 @@ function formatFileSize(bytes) {
     return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
 }
 
-function updateMetadata(imageUrl, category) {
+async function getActualFileSize(url) {
+    try {
+        const response = await fetch(url, { method: 'HEAD' });
+        const contentLength = response.headers.get('content-length');
+        if (contentLength) {
+            return parseInt(contentLength);
+        }
+    } catch (error) {
+        console.log('Tidak dapat mengambil ukuran file, menggunakan estimasi');
+    }
+    return null;
+}
+
+function getResolutionClass(width, height) {
+    const pixels = width * height;
+    if (pixels >= 7680 * 4320) return '8K UHD';
+    if (pixels >= 3840 * 2160) return '4K UHD';
+    if (pixels >= 2560 * 1440) return '2K QHD';
+    if (pixels >= 1920 * 1080) return 'Full HD';
+    if (pixels >= 1280 * 720) return 'HD';
+    return 'SD';
+}
+
+function getAspectRatio(width, height) {
+    const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+    const divisor = gcd(width, height);
+    const ratioW = width / divisor;
+    const ratioH = height / divisor;
+    
+    if (ratioW === 16 && ratioH === 9) return '16:9';
+    if (ratioW === 4 && ratioH === 3) return '4:3';
+    if (ratioW === 1 && ratioH === 1) return '1:1';
+    if (ratioW === 21 && ratioH === 9) return '21:9';
+    
+    return `${ratioW}:${ratioH}`;
+}
+
+async function updateMetadata(imageUrl, category) {
     const img = document.getElementById('animeImage');
     const now = new Date();
     const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
@@ -42,16 +79,29 @@ function updateMetadata(imageUrl, category) {
     const width = img.naturalWidth || img.width;
     const height = img.naturalHeight || img.height;
     
-    const estimatedSize = Math.round((width * height * 0.3) / 1024);
-    const fileSizeEstimate = estimatedSize > 1024 ? 
-        `~${(estimatedSize / 1024).toFixed(1)} MB` : 
-        `~${estimatedSize} KB`;
+    const megapixels = ((width * height) / 1000000).toFixed(1);
+    const aspectRatio = getAspectRatio(width, height);
+    const resolutionClass = getResolutionClass(width, height);
     
     document.getElementById('imageDimensions').textContent = `${width} × ${height} px`;
-    document.getElementById('fileSize').textContent = fileSizeEstimate;
+    document.getElementById('fileSize').textContent = 'Memuat...';
     document.getElementById('fileType').textContent = fileType;
     document.getElementById('imageCategory').textContent = category.toUpperCase();
     document.getElementById('loadDate').textContent = `${dateStr} ${timeStr}`;
+    document.getElementById('megapixels').textContent = `${megapixels} MP`;
+    document.getElementById('aspectRatio').textContent = aspectRatio;
+    document.getElementById('resolutionClass').textContent = resolutionClass;
+    
+    const actualSize = await getActualFileSize(imageUrl);
+    if (actualSize) {
+        document.getElementById('fileSize').textContent = formatFileSize(actualSize);
+    } else {
+        const estimatedSize = Math.round((width * height * 0.3) / 1024);
+        const fileSizeEstimate = estimatedSize > 1024 ? 
+            `~${(estimatedSize / 1024).toFixed(1)} MB` : 
+            `~${estimatedSize} KB`;
+        document.getElementById('fileSize').textContent = fileSizeEstimate;
+    }
     
     document.getElementById('metadataSection').classList.add('show');
 }
