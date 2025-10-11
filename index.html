@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Image Random</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Anime Gallery</h1>
+            <p class="subtitle">Koleksi Gambar Anime Random</p>
+        </header>
+
+        <div class="controls">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="sfw">
+                    <span class="icon">✨</span>
+                    <span>SFW</span>
+                </button>
+                <button class="mode-btn" data-mode="nsfw">
+                    <span class="icon">🔞</span>
+                    <span>NSFW</span>
+                </button>
+            </div>
+
+            <button class="refresh-btn" onclick="loadNewImage()">
+                <span class="icon">🔄</span>
+                <span>Gambar Baru</span>
+            </button>
+        </div>
+
+        <div class="image-container">
+            <div class="loader" id="loader">
+                <div class="spinner"></div>
+                <p>Memuat gambar...</p>
+            </div>
+            <div class="image-wrapper" id="imageWrapper">
+                <img id="animeImage" alt="Anime Image">
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="datetime">
+                    <div class="date" id="date"></div>
+                    <div class="time" id="time"></div>
+                </div>
+                <div class="copyright">
+                    <p>Made with ❤️ for Anime Lovers</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
