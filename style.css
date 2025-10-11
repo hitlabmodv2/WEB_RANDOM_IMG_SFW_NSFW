@@ -387,10 +387,9 @@ header .subtitle {
 }
 
 .metadata-section {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
+    background: transparent;
     border-radius: 15px;
-    margin-bottom: 20px;
+    margin-top: 10px;
     overflow: hidden;
     display: none;
     animation: fadeIn 0.5s ease;
@@ -402,22 +401,35 @@ header .subtitle {
 
 .spoiler-btn {
     width: 100%;
-    padding: 14px 20px;
+    padding: 12px;
     background: rgba(255, 255, 255, 0.15);
-    border: none;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
     color: #fff;
-    font-size: 1rem;
-    font-weight: bold;
+    font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .spoiler-btn:hover {
     background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.spoiler-btn:active {
+    transform: translateY(0);
+}
+
+.spoiler-btn.active {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
 }
 
 .spoiler-btn .arrow {

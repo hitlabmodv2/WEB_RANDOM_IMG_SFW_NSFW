@@ -32,6 +32,11 @@ The application is built as a simple static website using vanilla HTML, CSS, and
   - Color Space (RGB, RGBA, sRGB)
   - Direct URL (full image link)
   - Quality rating with star indicators (⭐⭐⭐)
+- ✅ **UI/UX Improvements**: 
+  - Removed redundant download hint text (instructions now in collapsible tutorial)
+  - Added toggle functionality for tutorial download button (PC/Laptop/Android/iPhone)
+  - Implemented copy URL button with visual feedback in metadata section
+  - Copy button changes color and shows "Tersalin!" when URL is copied successfully
 
 # User Preferences
 
