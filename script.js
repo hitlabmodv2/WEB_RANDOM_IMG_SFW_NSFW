@@ -30,32 +30,38 @@ function formatFileSize(bytes) {
     return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
 }
 
-async function updateMetadata(imageUrl, category) {
-    try {
-        const response = await fetch(imageUrl);
-        const blob = await response.blob();
-        const fileSize = blob.size;
-        const fileType = blob.type.split('/')[1].toUpperCase() || 'Unknown';
-        
-        const img = new Image();
-        img.src = imageUrl;
-        
-        img.onload = () => {
-            const now = new Date();
-            const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
-            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            
-            document.getElementById('imageDimensions').textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-            document.getElementById('fileSize').textContent = formatFileSize(fileSize);
-            document.getElementById('fileType').textContent = fileType;
-            document.getElementById('imageCategory').textContent = category.toUpperCase();
-            document.getElementById('loadDate').textContent = `${dateStr} ${timeStr}`;
-            
-            document.getElementById('metadataSection').classList.add('show');
-        };
-    } catch (error) {
-        console.error('Error fetching metadata:', error);
-    }
+function updateMetadata(imageUrl, category) {
+    const img = document.getElementById('animeImage');
+    const now = new Date();
+    const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    
+    const fileExtension = imageUrl.split('.').pop().split('?')[0].toUpperCase();
+    const fileType = fileExtension || 'JPG';
+    
+    const width = img.naturalWidth || img.width;
+    const height = img.naturalHeight || img.height;
+    
+    document.getElementById('imageDimensions').textContent = `${width} × ${height} px`;
+    document.getElementById('fileSize').textContent = 'Loading...';
+    document.getElementById('fileType').textContent = fileType;
+    document.getElementById('imageCategory').textContent = category.toUpperCase();
+    document.getElementById('loadDate').textContent = `${dateStr} ${timeStr}`;
+    
+    document.getElementById('metadataSection').classList.add('show');
+    
+    fetch(imageUrl, { method: 'HEAD' })
+        .then(response => {
+            const contentLength = response.headers.get('content-length');
+            if (contentLength) {
+                document.getElementById('fileSize').textContent = formatFileSize(parseInt(contentLength));
+            } else {
+                document.getElementById('fileSize').textContent = 'N/A';
+            }
+        })
+        .catch(() => {
+            document.getElementById('fileSize').textContent = 'N/A';
+        });
 }
 
 function updateDateTime() {
@@ -119,6 +125,9 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
         loadNewImage();
     });
 });
+
+document.getElementById('refreshBtn').addEventListener('click', loadNewImage);
+document.getElementById('spoilerBtn').addEventListener('click', toggleMetadata);
 
 updateDateTime();
 setInterval(updateDateTime, 1000);
