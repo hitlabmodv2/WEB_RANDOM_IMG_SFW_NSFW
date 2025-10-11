@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 
 # Environment variables
 .env
@@ -21,3 +20,8 @@ replit.nix
 .cache/
 .upm/
 .breakpoints
+
+# Temporary files
+upload_to_github.sh
+UPLOAD_COMMAND.txt
+GITHUB_UPLOAD_INSTRUCTIONS.md
