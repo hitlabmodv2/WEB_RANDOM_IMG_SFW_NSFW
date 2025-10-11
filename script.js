@@ -42,26 +42,18 @@ function updateMetadata(imageUrl, category) {
     const width = img.naturalWidth || img.width;
     const height = img.naturalHeight || img.height;
     
+    const estimatedSize = Math.round((width * height * 0.3) / 1024);
+    const fileSizeEstimate = estimatedSize > 1024 ? 
+        `~${(estimatedSize / 1024).toFixed(1)} MB` : 
+        `~${estimatedSize} KB`;
+    
     document.getElementById('imageDimensions').textContent = `${width} × ${height} px`;
-    document.getElementById('fileSize').textContent = 'Loading...';
+    document.getElementById('fileSize').textContent = fileSizeEstimate;
     document.getElementById('fileType').textContent = fileType;
     document.getElementById('imageCategory').textContent = category.toUpperCase();
     document.getElementById('loadDate').textContent = `${dateStr} ${timeStr}`;
     
     document.getElementById('metadataSection').classList.add('show');
-    
-    fetch(imageUrl, { method: 'HEAD' })
-        .then(response => {
-            const contentLength = response.headers.get('content-length');
-            if (contentLength) {
-                document.getElementById('fileSize').textContent = formatFileSize(parseInt(contentLength));
-            } else {
-                document.getElementById('fileSize').textContent = 'N/A';
-            }
-        })
-        .catch(() => {
-            document.getElementById('fileSize').textContent = 'N/A';
-        });
 }
 
 function updateDateTime() {
@@ -128,6 +120,23 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
 
 document.getElementById('refreshBtn').addEventListener('click', loadNewImage);
 document.getElementById('spoilerBtn').addEventListener('click', toggleMetadata);
+
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('show');
+    } else {
+        scrollTopBtn.classList.remove('show');
+    }
+});
+
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
 
 updateDateTime();
 setInterval(updateDateTime, 1000);
