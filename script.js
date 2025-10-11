@@ -282,6 +282,38 @@ document.getElementById('categoryDropdown').addEventListener('change', loadNewIm
 document.getElementById('refreshBtn').addEventListener('click', loadNewImage);
 document.getElementById('spoilerBtn').addEventListener('click', toggleMetadata);
 
+document.getElementById('tutorialBtn').addEventListener('click', function() {
+    const tutorialContent = document.getElementById('tutorialContent');
+    const tutorialBtn = document.getElementById('tutorialBtn');
+    
+    tutorialContent.classList.toggle('show');
+    tutorialBtn.classList.toggle('active');
+});
+
+document.getElementById('copyUrlBtn').addEventListener('click', function() {
+    const imageUrl = document.getElementById('imageUrl').textContent;
+    const copyBtn = document.getElementById('copyUrlBtn');
+    const copyText = copyBtn.querySelector('.copy-text');
+    
+    if (!imageUrl || imageUrl === '-') return;
+    
+    navigator.clipboard.writeText(imageUrl).then(() => {
+        copyBtn.classList.add('copied');
+        copyText.textContent = 'Tersalin!';
+        
+        setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyText.textContent = 'Salin';
+        }, 2000);
+    }).catch(err => {
+        console.error('Gagal menyalin URL:', err);
+        copyText.textContent = 'Gagal';
+        setTimeout(() => {
+            copyText.textContent = 'Salin';
+        }, 2000);
+    });
+});
+
 document.getElementById('downloadBtn').addEventListener('click', function() {
     const img = document.getElementById('animeImage');
     const imageUrl = img.src;

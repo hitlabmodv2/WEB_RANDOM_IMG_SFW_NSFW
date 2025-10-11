@@ -18,6 +18,10 @@ externalPort = 8081
 localPort = 5000
 externalPort = 80
 
+[[ports]]
+localPort = 44277
+externalPort = 3000
+
 [workflows]
 runButton = "Project"
 
@@ -34,10 +38,10 @@ args = "Server"
 name = "Server"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "npx serve -p 5000"
-waitForPort = 5000
-
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npx serve -l 5000"
+waitForPort = 5000
