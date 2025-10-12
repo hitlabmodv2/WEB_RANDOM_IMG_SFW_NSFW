@@ -5,7 +5,8 @@ let currentFileExtension = 'jpg';
 
 const apiSources = {
     waifuPics: 'waifu.pics',
-    waifuIm: 'waifu.im'
+    waifuIm: 'waifu.im',
+    nekosBest: 'nekos.best'
 };
 
 const categoryMapping = {
@@ -47,7 +48,33 @@ const categoryMapping = {
         'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' },
         'selfies': { api: 'waifuIm', endpoint: 'selfies' },
         'uniform': { api: 'waifuIm', endpoint: 'uniform' },
-        'kamisato-ayaka': { api: 'waifuIm', endpoint: 'kamisato-ayaka' }
+        'kamisato-ayaka': { api: 'waifuIm', endpoint: 'kamisato-ayaka' },
+        'husbando': { api: 'nekosBest', endpoint: 'husbando' },
+        'kitsune': { api: 'nekosBest', endpoint: 'kitsune' },
+        'angry': { api: 'nekosBest', endpoint: 'angry' },
+        'baka': { api: 'nekosBest', endpoint: 'baka' },
+        'bored': { api: 'nekosBest', endpoint: 'bored' },
+        'facepalm': { api: 'nekosBest', endpoint: 'facepalm' },
+        'feed': { api: 'nekosBest', endpoint: 'feed' },
+        'handshake': { api: 'nekosBest', endpoint: 'handshake' },
+        'laugh': { api: 'nekosBest', endpoint: 'laugh' },
+        'lurk': { api: 'nekosBest', endpoint: 'lurk' },
+        'nod': { api: 'nekosBest', endpoint: 'nod' },
+        'nope': { api: 'nekosBest', endpoint: 'nope' },
+        'peck': { api: 'nekosBest', endpoint: 'peck' },
+        'pout': { api: 'nekosBest', endpoint: 'pout' },
+        'punch': { api: 'nekosBest', endpoint: 'punch' },
+        'run': { api: 'nekosBest', endpoint: 'run' },
+        'shoot': { api: 'nekosBest', endpoint: 'shoot' },
+        'shrug': { api: 'nekosBest', endpoint: 'shrug' },
+        'sleep': { api: 'nekosBest', endpoint: 'sleep' },
+        'stare': { api: 'nekosBest', endpoint: 'stare' },
+        'think': { api: 'nekosBest', endpoint: 'think' },
+        'thumbsup': { api: 'nekosBest', endpoint: 'thumbsup' },
+        'tickle': { api: 'nekosBest', endpoint: 'tickle' },
+        'yawn': { api: 'nekosBest', endpoint: 'yawn' },
+        'neko-best': { api: 'nekosBest', endpoint: 'neko' },
+        'waifu-best': { api: 'nekosBest', endpoint: 'waifu' }
     },
     nsfw: {
         'waifu': { api: 'waifuPics', endpoint: 'waifu' },
@@ -61,7 +88,15 @@ const categoryMapping = {
         'milf': { api: 'waifuIm', endpoint: 'milf' },
         'oral': { api: 'waifuIm', endpoint: 'oral' },
         'paizuri': { api: 'waifuIm', endpoint: 'paizuri' },
-        'ecchi': { api: 'waifuIm', endpoint: 'ecchi' }
+        'ecchi': { api: 'waifuIm', endpoint: 'ecchi' },
+        'selfies': { api: 'waifuIm', endpoint: 'selfies' },
+        'uniform': { api: 'waifuIm', endpoint: 'uniform' },
+        'maid': { api: 'waifuIm', endpoint: 'maid' },
+        'marin-kitagawa': { api: 'waifuIm', endpoint: 'marin-kitagawa' },
+        'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' },
+        'oppai-selfies': { api: 'waifuIm', endpoint: 'oppai-selfies' },
+        'tentacles': { api: 'waifuIm', endpoint: 'tentacles' },
+        'gif': { api: 'waifuIm', endpoint: 'gif' }
     }
 };
 
@@ -212,6 +247,18 @@ async function fetchImageFromAPI(mode, category) {
                 return { url: data.images[0].url, source: apiSources[api] };
             }
             throw new Error('Tidak ada gambar ditemukan dari Waifu.im');
+            
+        case 'nekosBest':
+            url = `https://nekos.best/api/v2/${endpoint}`;
+            response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Nekos.best API error: ${response.status}`);
+            }
+            data = await response.json();
+            if (data.results && data.results.length > 0) {
+                return { url: data.results[0].url, source: apiSources[api] };
+            }
+            throw new Error('Tidak ada gambar ditemukan dari Nekos.best');
             
         default:
             throw new Error(`API ${api} tidak didukung`);

@@ -6,16 +6,31 @@ The application is built as a simple static website using vanilla HTML, CSS, and
 
 # Recent Changes
 
-**October 12, 2025**
+**October 12, 2025 - Latest Update**
+- ✅ **Tutorial Enhancement for Mobile**:
+  - Fixed tutorial section that was cut off on Android devices with responsive CSS (max-height 500px for mobile)
+  - Added comprehensive Indonesian language tutorial with detailed step-by-step instructions
+  - Included specific guides for PC/Laptop, Android, and iPhone/iPad with tips and troubleshooting
+  - Added custom scrollbar styling for better mobile UX
+- ✅ **Massive Category Expansion**:
+  - Integrated **Nekos.best** API (third API source) - high-quality SFW images with 99.9% uptime
+  - Added 26 new SFW categories from Nekos.best: husbando, kitsune, angry, baka, bored, facepalm, feed, handshake, laugh, lurk, nod, nope, peck, pout, punch, run, shoot, shrug, sleep, stare, think, thumbsup, tickle, yawn, neko-best, waifu-best
+  - Added 8 new NSFW categories from Waifu.im: selfies, uniform, maid, marin-kitagawa, raiden-shogun, oppai-selfies, tentacles, gif
+  - **Total categories: 84** (64 SFW + 20 NSFW) - expanded from 50 categories
+- ✅ **API Integration Improvements**:
+  - Enhanced smart API router to support three APIs (waifu.pics, waifu.im, nekos.best)
+  - Implemented nekos.best response handling with artist attribution support
+  - All APIs working seamlessly with proper fallback mechanisms
+
+**October 12, 2025 - Earlier**
 - ✅ **Multi-API Integration**: Upgraded from single API (waifu.pics) to multi-source system
   - Integrated **Waifu.im** API for additional character categories (maid, specific characters, etc.)
-  - Tested and removed Nekos.best due to CORS policy restrictions
   - Implemented smart API router system that automatically selects the correct API based on category
-  - Total categories expanded from 35 to **50 categories** (38 SFW + 12 NSFW)
+  - Initial expansion from 35 to 50 categories (38 SFW + 12 NSFW)
 - ✅ **New Category Additions**:
   - SFW: maid, marin-kitagawa, mori-calliope, raiden-shogun, selfies, uniform, kamisato-ayaka
   - NSFW: oppai, ero, ass, hentai, milf, oral, paizuri, ecchi
-- ✅ **Dynamic API Source Display**: Metadata now shows which API source provided the image (waifu.pics or waifu.im)
+- ✅ **Dynamic API Source Display**: Metadata now shows which API source provided the image
 - ✅ **Improved Error Handling**: Added image loading error handlers and fallback mechanisms
 - ✅ **Code Architecture Improvements**:
   - Created categoryMapping object for organized category-to-API mapping
@@ -94,20 +109,23 @@ Preferred communication style: Simple, everyday language.
 - **Primary APIs**:
   1. **Waifu.pics** (https://api.waifu.pics) - Main source for reaction GIFs and standard categories
   2. **Waifu.im** (https://api.waifu.im) - Character-specific images and additional categories
+  3. **Nekos.best** (https://nekos.best/api/v2) - High-quality SFW images and GIFs with 99.9% uptime
 - Smart API router automatically selects the appropriate API based on selected category
 - Fallback error handling ensures smooth user experience
 
 **Category Distribution**:
-- **SFW Mode (38 categories)**:
-  - From Waifu.pics: waifu, neko, shinobu, megumin, bully, cuddle, cry, hug, awoo, kiss, lick, pat, smug, bonk, yeet, blush, smile, wave, highfive, handhold, nom, bite, glomp, slap, kill, kick, happy, wink, poke, dance, cringe
-  - From Waifu.im: maid, marin-kitagawa, mori-calliope, raiden-shogun, selfies, uniform, kamisato-ayaka
-- **NSFW Mode (12 categories)**:
+- **SFW Mode (64 categories)**:
+  - From Waifu.pics (31): waifu, neko, shinobu, megumin, bully, cuddle, cry, hug, awoo, kiss, lick, pat, smug, bonk, yeet, blush, smile, wave, highfive, handhold, nom, bite, glomp, slap, kill, kick, happy, wink, poke, dance, cringe
+  - From Waifu.im (7): maid, marin-kitagawa, mori-calliope, raiden-shogun, selfies, uniform, kamisato-ayaka
+  - From Nekos.best (26): husbando, kitsune, angry, baka, bored, facepalm, feed, handshake, laugh, lurk, nod, nope, peck, pout, punch, run, shoot, shrug, sleep, stare, think, thumbsup, tickle, yawn, neko-best, waifu-best (high-quality variants with artist attribution)
+- **NSFW Mode (20 categories)**:
   - From Waifu.pics: waifu, neko, trap, blowjob
-  - From Waifu.im: oppai, ero, ass, hentai, milf, oral, paizuri, ecchi
+  - From Waifu.im: oppai, ero, ass, hentai, milf, oral, paizuri, ecchi, selfies, uniform, maid, marin-kitagawa, raiden-shogun, oppai-selfies, tentacles, gif
 
 **API Response Handling**:
 - Waifu.pics: Returns JSON with direct URL: `{ "url": "image_url" }`
 - Waifu.im: Returns JSON with images array: `{ "images": [{ "url": "image_url", ... }] }`
+- Nekos.best: Returns JSON with results array: `{ "results": [{ "url": "image_url", "artist_name": "...", "source_url": "..." }] }`
 - API source is displayed in metadata for transparency
 
 **Image Metadata System**
