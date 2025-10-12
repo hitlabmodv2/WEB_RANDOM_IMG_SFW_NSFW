@@ -6,6 +6,22 @@ The application is built as a simple static website using vanilla HTML, CSS, and
 
 # Recent Changes
 
+**October 12, 2025**
+- ✅ **Multi-API Integration**: Upgraded from single API (waifu.pics) to multi-source system
+  - Integrated **Waifu.im** API for additional character categories (maid, specific characters, etc.)
+  - Tested and removed Nekos.best due to CORS policy restrictions
+  - Implemented smart API router system that automatically selects the correct API based on category
+  - Total categories expanded from 35 to **50 categories** (38 SFW + 12 NSFW)
+- ✅ **New Category Additions**:
+  - SFW: maid, marin-kitagawa, mori-calliope, raiden-shogun, selfies, uniform, kamisato-ayaka
+  - NSFW: oppai, ero, ass, hentai, milf, oral, paizuri, ecchi
+- ✅ **Dynamic API Source Display**: Metadata now shows which API source provided the image (waifu.pics or waifu.im)
+- ✅ **Improved Error Handling**: Added image loading error handlers and fallback mechanisms
+- ✅ **Code Architecture Improvements**:
+  - Created categoryMapping object for organized category-to-API mapping
+  - Implemented fetchImageFromAPI() function for unified multi-API handling
+  - Enhanced code maintainability with clear separation of concerns
+
 **October 11, 2025**
 - ✅ Added accurate file size detection using HTTP HEAD requests with fallback to estimation
 - ✅ Enhanced metadata display with Resolution Class (8K, 4K, 2K, Full HD, HD, SD)
@@ -73,11 +89,26 @@ Preferred communication style: Simple, everyday language.
 
 ## External API Integration
 
-**Anime Image API**
-- The application consumes an external anime image API (implementation details in script.js)
-- Supports two modes: SFW and NSFW with different category sets
-- Categories include: waifu, neko, shinobu, megumin, etc. for SFW mode
-- Categories include: waifu, neko, trap, blowjob for NSFW mode
+**Multi-Source Anime Image API System**
+- The application integrates multiple anime image APIs for comprehensive content coverage
+- **Primary APIs**:
+  1. **Waifu.pics** (https://api.waifu.pics) - Main source for reaction GIFs and standard categories
+  2. **Waifu.im** (https://api.waifu.im) - Character-specific images and additional categories
+- Smart API router automatically selects the appropriate API based on selected category
+- Fallback error handling ensures smooth user experience
+
+**Category Distribution**:
+- **SFW Mode (38 categories)**:
+  - From Waifu.pics: waifu, neko, shinobu, megumin, bully, cuddle, cry, hug, awoo, kiss, lick, pat, smug, bonk, yeet, blush, smile, wave, highfive, handhold, nom, bite, glomp, slap, kill, kick, happy, wink, poke, dance, cringe
+  - From Waifu.im: maid, marin-kitagawa, mori-calliope, raiden-shogun, selfies, uniform, kamisato-ayaka
+- **NSFW Mode (12 categories)**:
+  - From Waifu.pics: waifu, neko, trap, blowjob
+  - From Waifu.im: oppai, ero, ass, hentai, milf, oral, paizuri, ecchi
+
+**API Response Handling**:
+- Waifu.pics: Returns JSON with direct URL: `{ "url": "image_url" }`
+- Waifu.im: Returns JSON with images array: `{ "images": [{ "url": "image_url", ... }] }`
+- API source is displayed in metadata for transparency
 
 **Image Metadata System**
 - Attempts to fetch actual file size using HTTP HEAD requests (with fallback to estimation if CORS blocked)

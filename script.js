@@ -5,8 +5,7 @@ let currentFileExtension = 'jpg';
 
 const apiSources = {
     waifuPics: 'waifu.pics',
-    waifuIm: 'waifu.im',
-    nekosBest: 'nekos.best'
+    waifuIm: 'waifu.im'
 };
 
 const categoryMapping = {
@@ -48,26 +47,7 @@ const categoryMapping = {
         'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' },
         'selfies': { api: 'waifuIm', endpoint: 'selfies' },
         'uniform': { api: 'waifuIm', endpoint: 'uniform' },
-        'kamisato-ayaka': { api: 'waifuIm', endpoint: 'kamisato-ayaka' },
-        'kitsune': { api: 'nekosBest', endpoint: 'kitsune' },
-        'punch': { api: 'nekosBest', endpoint: 'punch' },
-        'tickle': { api: 'nekosBest', endpoint: 'tickle' },
-        'feed': { api: 'nekosBest', endpoint: 'feed' },
-        'laugh': { api: 'nekosBest', endpoint: 'laugh' },
-        'baka': { api: 'nekosBest', endpoint: 'baka' },
-        'shrug': { api: 'nekosBest', endpoint: 'shrug' },
-        'pout': { api: 'nekosBest', endpoint: 'pout' },
-        'thumbsup': { api: 'nekosBest', endpoint: 'thumbsup' },
-        'think': { api: 'nekosBest', endpoint: 'think' },
-        'sleep': { api: 'nekosBest', endpoint: 'sleep' },
-        'stare': { api: 'nekosBest', endpoint: 'stare' },
-        'nod': { api: 'nekosBest', endpoint: 'nod' },
-        'nope': { api: 'nekosBest', endpoint: 'nope' },
-        'handshake': { api: 'nekosBest', endpoint: 'handshake' },
-        'lurk': { api: 'nekosBest', endpoint: 'lurk' },
-        'shoot': { api: 'nekosBest', endpoint: 'shoot' },
-        'facepalm': { api: 'nekosBest', endpoint: 'facepalm' },
-        'bored': { api: 'nekosBest', endpoint: 'bored' }
+        'kamisato-ayaka': { api: 'waifuIm', endpoint: 'kamisato-ayaka' }
     },
     nsfw: {
         'waifu': { api: 'waifuPics', endpoint: 'waifu' },
@@ -197,6 +177,47 @@ function getAspectRatio(width, height) {
     return `${ratioW}:${ratioH}`;
 }
 
+let currentApiSource = 'waifu.pics';
+
+async function fetchImageFromAPI(mode, category) {
+    const categoryInfo = categoryMapping[mode][category];
+    if (!categoryInfo) {
+        throw new Error(`Category ${category} tidak ditemukan untuk mode ${mode}`);
+    }
+
+    const { api, endpoint } = categoryInfo;
+    currentApiSource = apiSources[api];
+    
+    let url, response, data;
+    
+    switch(api) {
+        case 'waifuPics':
+            url = `https://api.waifu.pics/${mode}/${endpoint}`;
+            response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Waifu.pics API error: ${response.status}`);
+            }
+            data = await response.json();
+            return { url: data.url, source: apiSources[api] };
+            
+        case 'waifuIm':
+            const isNsfw = mode === 'nsfw' ? 'true' : 'false';
+            url = `https://api.waifu.im/search?included_tags=${endpoint}&is_nsfw=${isNsfw}`;
+            response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Waifu.im API error: ${response.status}`);
+            }
+            data = await response.json();
+            if (data.images && data.images.length > 0) {
+                return { url: data.images[0].url, source: apiSources[api] };
+            }
+            throw new Error('Tidak ada gambar ditemukan dari Waifu.im');
+            
+        default:
+            throw new Error(`API ${api} tidak didukung`);
+    }
+}
+
 async function updateMetadata(imageUrl, category, loadStartTime) {
     const img = document.getElementById('animeImage');
     const now = new Date();
@@ -269,6 +290,8 @@ async function updateMetadata(imageUrl, category, loadStartTime) {
     const colorSpace = fileInfo.type === 'JPEG' ? 'RGB (sRGB)' : fileInfo.type === 'PNG' ? 'RGBA' : 'RGB';
     document.getElementById('colorSpace').textContent = colorSpace;
     
+    document.getElementById('imageSource').textContent = currentApiSource;
+    
     document.getElementById('metadataSection').classList.add('show');
 }
 
@@ -331,21 +354,30 @@ async function loadNewImage() {
         
         currentCategory = categoryToUse;
         
-        const response = await fetch(`https://api.waifu.pics/${currentMode}/${categoryToUse}`);
-        const data = await response.json();
+        const result = await fetchImageFromAPI(currentMode, categoryToUse);
         
         animeImage.onload = () => {
             loader.style.display = 'none';
             imageWrapper.classList.add('show');
-            updateMetadata(data.url, categoryToUse, loadStartTime);
+            updateMetadata(result.url, categoryToUse, loadStartTime);
         };
         
-        animeImage.src = data.url;
+        animeImage.onerror = () => {
+            console.error('Error loading image from URL:', result.url);
+            loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba lagi!</p>';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar...</p>';
+            }, 2000);
+        };
+        
+        animeImage.src = result.url;
     } catch (error) {
         console.error('Error loading image:', error);
         loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba lagi!</p>';
         setTimeout(() => {
             loader.style.display = 'none';
+            loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar...</p>';
         }, 2000);
     }
 }
