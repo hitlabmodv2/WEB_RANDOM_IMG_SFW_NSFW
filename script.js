@@ -171,7 +171,16 @@ function formatFileSize(bytes) {
 
 async function getActualFileSize(url) {
     try {
-        const response = await fetch(url, { method: 'HEAD' });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+        
+        const response = await fetch(url, { 
+            method: 'HEAD',
+            signal: controller.signal,
+            mode: 'cors'
+        });
+        
+        clearTimeout(timeoutId);
         const contentLength = response.headers.get('content-length');
         const contentType = response.headers.get('content-type');
         if (contentLength) {
@@ -181,6 +190,7 @@ async function getActualFileSize(url) {
             };
         }
     } catch (error) {
+        console.log('Could not fetch file size (CORS or timeout), using estimation');
     }
     return null;
 }
@@ -234,6 +244,23 @@ function getAspectRatio(width, height) {
 
 let currentApiSource = 'waifu.pics';
 
+async function fetchWithTimeout(url, timeout = 15000) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    
+    try {
+        const response = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        return response;
+    } catch (error) {
+        clearTimeout(timeoutId);
+        if (error.name === 'AbortError') {
+            throw new Error('Request timeout - API terlalu lama merespon');
+        }
+        throw error;
+    }
+}
+
 async function fetchImageFromAPI(mode, category) {
     const categoryInfo = categoryMapping[mode][category];
     if (!categoryInfo) {
@@ -248,7 +275,7 @@ async function fetchImageFromAPI(mode, category) {
     switch(api) {
         case 'waifuPics':
             url = `https://api.waifu.pics/${mode}/${endpoint}`;
-            response = await fetch(url);
+            response = await fetchWithTimeout(url);
             if (!response.ok) {
                 throw new Error(`Waifu.pics API error: ${response.status}`);
             }
@@ -257,9 +284,8 @@ async function fetchImageFromAPI(mode, category) {
             
         case 'waifuIm':
             const isNsfw = mode === 'nsfw' ? 'true' : 'false';
-            const excludeGif = endpoint !== 'gif' ? '&excluded_files=gif' : '';
-            url = `https://api.waifu.im/search?included_tags=${endpoint}&is_nsfw=${isNsfw}${excludeGif}`;
-            response = await fetch(url);
+            url = `https://api.waifu.im/search?included_tags=${endpoint}&is_nsfw=${isNsfw}`;
+            response = await fetchWithTimeout(url);
             if (!response.ok) {
                 throw new Error(`Waifu.im API error: ${response.status}`);
             }
@@ -271,7 +297,7 @@ async function fetchImageFromAPI(mode, category) {
             
         case 'nekosBest':
             url = `https://nekos.best/api/v2/${endpoint}`;
-            response = await fetch(url);
+            response = await fetchWithTimeout(url);
             if (!response.ok) {
                 throw new Error(`Nekos.best API error: ${response.status}`);
             }
@@ -421,10 +447,19 @@ async function loadNewImage() {
     const metadataSection = document.getElementById('metadataSection');
     
     loader.style.display = 'block';
+    loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar...</p>';
     imageWrapper.classList.remove('show');
     metadataSection.classList.remove('show');
     
     const loadStartTime = Date.now();
+    
+    const slowLoadTimeout = setTimeout(() => {
+        loader.innerHTML = '<div class="spinner"></div><p>⏳ Sedang mencari gambar yang tepat...</p><p style="font-size: 0.85rem; opacity: 0.8; margin-top: 5px;">Mohon tunggu sebentar</p>';
+    }, 3000);
+    
+    const verySlowLoadTimeout = setTimeout(() => {
+        loader.innerHTML = '<div class="spinner"></div><p>⏳ API membutuhkan waktu lebih lama...</p><p style="font-size: 0.85rem; opacity: 0.8; margin-top: 5px;">Jika terlalu lama, coba refresh atau ganti kategori</p>';
+    }, 8000);
     
     try {
         const dropdown = document.getElementById('categoryDropdown');
@@ -442,8 +477,12 @@ async function loadNewImage() {
         
         const result = await fetchImageFromAPI(currentMode, categoryToUse);
         
+        clearTimeout(slowLoadTimeout);
+        clearTimeout(verySlowLoadTimeout);
+        
         animeImage.onload = () => {
             loader.style.display = 'none';
+            loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar...</p>';
             imageWrapper.classList.add('show');
             updateMetadata(result.url, categoryToUse, loadStartTime);
         };
@@ -459,12 +498,19 @@ async function loadNewImage() {
         
         animeImage.src = result.url;
     } catch (error) {
+        clearTimeout(slowLoadTimeout);
+        clearTimeout(verySlowLoadTimeout);
+        
         console.error('Error loading image:', error);
-        loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba lagi!</p>';
+        const errorMessage = error.message.includes('timeout') 
+            ? '⏱️ API terlalu lama merespon. Silakan coba lagi!'
+            : '❌ Gagal memuat gambar. Coba lagi!';
+        
+        loader.innerHTML = `<p>${errorMessage}</p>`;
         setTimeout(() => {
             loader.style.display = 'none';
             loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar...</p>';
-        }, 2000);
+        }, 3000);
     }
 }
 
