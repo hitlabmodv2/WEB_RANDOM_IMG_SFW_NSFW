@@ -3,9 +3,91 @@ let currentCategory = '';
 let isMetadataOpen = false;
 let currentFileExtension = 'jpg';
 
+const apiSources = {
+    waifuPics: 'waifu.pics',
+    waifuIm: 'waifu.im',
+    nekosBest: 'nekos.best'
+};
+
+const categoryMapping = {
+    sfw: {
+        'waifu': { api: 'waifuPics', endpoint: 'waifu' },
+        'neko': { api: 'waifuPics', endpoint: 'neko' },
+        'shinobu': { api: 'waifuPics', endpoint: 'shinobu' },
+        'megumin': { api: 'waifuPics', endpoint: 'megumin' },
+        'bully': { api: 'waifuPics', endpoint: 'bully' },
+        'cuddle': { api: 'waifuPics', endpoint: 'cuddle' },
+        'cry': { api: 'waifuPics', endpoint: 'cry' },
+        'hug': { api: 'waifuPics', endpoint: 'hug' },
+        'awoo': { api: 'waifuPics', endpoint: 'awoo' },
+        'kiss': { api: 'waifuPics', endpoint: 'kiss' },
+        'lick': { api: 'waifuPics', endpoint: 'lick' },
+        'pat': { api: 'waifuPics', endpoint: 'pat' },
+        'smug': { api: 'waifuPics', endpoint: 'smug' },
+        'bonk': { api: 'waifuPics', endpoint: 'bonk' },
+        'yeet': { api: 'waifuPics', endpoint: 'yeet' },
+        'blush': { api: 'waifuPics', endpoint: 'blush' },
+        'smile': { api: 'waifuPics', endpoint: 'smile' },
+        'wave': { api: 'waifuPics', endpoint: 'wave' },
+        'highfive': { api: 'waifuPics', endpoint: 'highfive' },
+        'handhold': { api: 'waifuPics', endpoint: 'handhold' },
+        'nom': { api: 'waifuPics', endpoint: 'nom' },
+        'bite': { api: 'waifuPics', endpoint: 'bite' },
+        'glomp': { api: 'waifuPics', endpoint: 'glomp' },
+        'slap': { api: 'waifuPics', endpoint: 'slap' },
+        'kill': { api: 'waifuPics', endpoint: 'kill' },
+        'kick': { api: 'waifuPics', endpoint: 'kick' },
+        'happy': { api: 'waifuPics', endpoint: 'happy' },
+        'wink': { api: 'waifuPics', endpoint: 'wink' },
+        'poke': { api: 'waifuPics', endpoint: 'poke' },
+        'dance': { api: 'waifuPics', endpoint: 'dance' },
+        'cringe': { api: 'waifuPics', endpoint: 'cringe' },
+        'maid': { api: 'waifuIm', endpoint: 'maid' },
+        'marin-kitagawa': { api: 'waifuIm', endpoint: 'marin-kitagawa' },
+        'mori-calliope': { api: 'waifuIm', endpoint: 'mori-calliope' },
+        'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' },
+        'selfies': { api: 'waifuIm', endpoint: 'selfies' },
+        'uniform': { api: 'waifuIm', endpoint: 'uniform' },
+        'kamisato-ayaka': { api: 'waifuIm', endpoint: 'kamisato-ayaka' },
+        'kitsune': { api: 'nekosBest', endpoint: 'kitsune' },
+        'punch': { api: 'nekosBest', endpoint: 'punch' },
+        'tickle': { api: 'nekosBest', endpoint: 'tickle' },
+        'feed': { api: 'nekosBest', endpoint: 'feed' },
+        'laugh': { api: 'nekosBest', endpoint: 'laugh' },
+        'baka': { api: 'nekosBest', endpoint: 'baka' },
+        'shrug': { api: 'nekosBest', endpoint: 'shrug' },
+        'pout': { api: 'nekosBest', endpoint: 'pout' },
+        'thumbsup': { api: 'nekosBest', endpoint: 'thumbsup' },
+        'think': { api: 'nekosBest', endpoint: 'think' },
+        'sleep': { api: 'nekosBest', endpoint: 'sleep' },
+        'stare': { api: 'nekosBest', endpoint: 'stare' },
+        'nod': { api: 'nekosBest', endpoint: 'nod' },
+        'nope': { api: 'nekosBest', endpoint: 'nope' },
+        'handshake': { api: 'nekosBest', endpoint: 'handshake' },
+        'lurk': { api: 'nekosBest', endpoint: 'lurk' },
+        'shoot': { api: 'nekosBest', endpoint: 'shoot' },
+        'facepalm': { api: 'nekosBest', endpoint: 'facepalm' },
+        'bored': { api: 'nekosBest', endpoint: 'bored' }
+    },
+    nsfw: {
+        'waifu': { api: 'waifuPics', endpoint: 'waifu' },
+        'neko': { api: 'waifuPics', endpoint: 'neko' },
+        'trap': { api: 'waifuPics', endpoint: 'trap' },
+        'blowjob': { api: 'waifuPics', endpoint: 'blowjob' },
+        'oppai': { api: 'waifuIm', endpoint: 'oppai' },
+        'ero': { api: 'waifuIm', endpoint: 'ero' },
+        'ass': { api: 'waifuIm', endpoint: 'ass' },
+        'hentai': { api: 'waifuIm', endpoint: 'hentai' },
+        'milf': { api: 'waifuIm', endpoint: 'milf' },
+        'oral': { api: 'waifuIm', endpoint: 'oral' },
+        'paizuri': { api: 'waifuIm', endpoint: 'paizuri' },
+        'ecchi': { api: 'waifuIm', endpoint: 'ecchi' }
+    }
+};
+
 const categories = {
-    sfw: ['waifu', 'neko', 'shinobu', 'megumin', 'bully', 'cuddle', 'cry', 'hug', 'awoo', 'kiss', 'lick', 'pat', 'smug', 'bonk', 'yeet', 'blush', 'smile', 'wave', 'highfive', 'handhold', 'nom', 'bite', 'glomp', 'slap', 'kill', 'kick', 'happy', 'wink', 'poke', 'dance', 'cringe'],
-    nsfw: ['waifu', 'neko', 'trap', 'blowjob']
+    sfw: Object.keys(categoryMapping.sfw),
+    nsfw: Object.keys(categoryMapping.nsfw)
 };
 
 function setDynamicBackground() {
