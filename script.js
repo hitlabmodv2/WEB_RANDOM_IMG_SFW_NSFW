@@ -365,15 +365,31 @@ function updateCategoryDropdown() {
     const dropdown = document.getElementById('categoryDropdown');
     const categoryList = categories[currentMode];
     
-    dropdown.innerHTML = '<option value="random">🎲 Random</option>';
+    dropdown.innerHTML = '<option value="random">🎲 Random (Acak)</option>';
     
     const sortedCategories = [...categoryList].sort((a, b) => a.localeCompare(b));
     
+    const groupedByLetter = {};
     sortedCategories.forEach(cat => {
-        const option = document.createElement('option');
-        option.value = cat;
-        option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
-        dropdown.appendChild(option);
+        const firstLetter = cat.charAt(0).toUpperCase();
+        if (!groupedByLetter[firstLetter]) {
+            groupedByLetter[firstLetter] = [];
+        }
+        groupedByLetter[firstLetter].push(cat);
+    });
+    
+    Object.keys(groupedByLetter).sort().forEach(letter => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = `── ${letter} ──`;
+        
+        groupedByLetter[letter].forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat;
+            option.textContent = `  ${cat.charAt(0).toUpperCase() + cat.slice(1)}`;
+            optgroup.appendChild(option);
+        });
+        
+        dropdown.appendChild(optgroup);
     });
 }
 

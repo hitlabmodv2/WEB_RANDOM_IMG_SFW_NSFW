@@ -128,6 +128,21 @@ header .subtitle {
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
 }
 
+.category-dropdown optgroup {
+    font-weight: bold;
+    font-style: normal;
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    padding: 8px 0;
+    margin: 4px 0;
+}
+
+.category-dropdown option {
+    padding: 8px 12px;
+    font-weight: 500;
+    color: #333;
+}
+
 .mode-btn {
     flex: 1;
     padding: 12px;
