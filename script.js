@@ -160,7 +160,6 @@ async function getActualFileSize(url) {
             };
         }
     } catch (error) {
-        console.log('Tidak dapat mengambil ukuran file, menggunakan estimasi');
     }
     return null;
 }
