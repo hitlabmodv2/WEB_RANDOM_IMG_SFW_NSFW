@@ -9,6 +9,16 @@ Preferred communication style: Simple, everyday language.
 
 # Perubahan Terbaru / Recent Changes
 
+**12 Oktober 2025 - Perbaikan Loading & Performa**:
+- ✅ **Timeout Protection**: Menambahkan timeout 15 detik untuk semua API calls agar tidak loading selamanya
+- ✅ **Pesan Loading Bertahap**: Loading message sekarang lebih informatif dengan 3 tahap:
+  - Awal: "Memuat gambar..."
+  - 3 detik: "⏳ Sedang mencari gambar yang tepat..."
+  - 8 detik: "⏳ API membutuhkan waktu lebih lama..." dengan saran
+- ✅ **Optimasi API Waifu.im**: Menghapus filter exclude GIF untuk NSFW agar API bisa mengembalikan gambar atau GIF sesuai yang tersedia
+- ✅ **Perbaikan CORS Handling**: File size check sekarang punya timeout 3 detik dan fallback ke estimasi jika CORS blocked
+- ✅ **Error Messages**: Pesan error lebih jelas membedakan timeout API vs error loading gambar
+
 **12 Oktober 2025**:
 - ✅ **Perbaikan Bug NSFW**: Memperbaiki error loading gambar di mode NSFW dengan mengubah parameter API waifu.im dari `excluded_files=.gif` menjadi `excluded_files=gif`
 - ✅ **Penambahan 24 Kategori SFW Baru**: Menambahkan versi GIF animated dari kategori populer (cuddle-gif, hug-gif, cry-gif, kiss-gif, dan lainnya) untuk memberikan lebih banyak variasi
