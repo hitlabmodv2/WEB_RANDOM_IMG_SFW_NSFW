@@ -4,6 +4,152 @@ This is an Anime Gallery web application that displays random anime images from 
 
 The application is built as a simple static website using vanilla HTML, CSS, and JavaScript, with no backend or database requirements. It's designed to be lightweight and served using a simple HTTP server.
 
+---
+
+# 📖 Panduan Lengkap dalam Bahasa Indonesia
+
+## 🎨 Tentang Aplikasi
+
+**Anime Gallery** adalah aplikasi galeri gambar anime yang menampilkan gambar-gambar random dari berbagai API eksternal. Aplikasi ini memiliki dua mode utama:
+
+### ✨ Mode SFW (Safe For Work)
+- **Jumlah Kategori**: 64 kategori
+- **Cocok untuk**: Browsing di tempat umum, kantor, atau sekolah
+- **Konten**: Gambar anime yang aman dan sopan
+- **Kategori populer**: waifu, neko, maid, husbando, dan banyak lagi
+
+### 🔞 Mode NSFW (Not Safe For Work)
+- **Jumlah Kategori**: 20 kategori
+- **Peringatan**: Konten dewasa, 18+
+- **Akses**: Hanya untuk pengguna dewasa
+- **Privasi**: Gunakan di tempat pribadi
+
+## 🎯 Fitur-Fitur Utama
+
+### 1. **Organisasi Kategori A-Z yang Rapi**
+   - Semua kategori dikelompokkan berdasarkan huruf awal (A-Z)
+   - Tampilan dropdown dengan pengelompokan visual yang jelas
+   - Mudah dicari dan dinavigasi
+   - Otomatis diurutkan secara alfabetis
+
+### 2. **Tombol Scroll ke Atas Otomatis**
+   - **Lokasi**: Pojok kanan bawah layar
+   - **Tampilan**: Tombol bulat dengan ikon panah ke atas (↑)
+   - **Fungsi**: Muncul otomatis saat Anda scroll ke bawah lebih dari 300px
+   - **Interaksi**: Klik untuk langsung kembali ke atas halaman dengan animasi smooth
+   - **Desain**: Gradient ungu dengan efek hover yang menarik
+
+### 3. **Sistem Metadata Lengkap**
+   - Dimensi gambar (lebar × tinggi)
+   - Ukuran file (KB/MB)
+   - Format file (JPEG, PNG, GIF, WEBP)
+   - Resolusi (8K, 4K, 2K, Full HD, HD, SD)
+   - Megapixels
+   - Aspect Ratio (16:9, 4:3, dll)
+   - Orientasi (Landscape/Portrait/Square)
+   - Color Depth dan Color Space
+   - Kompresi dan Kualitas
+   - Load Time dan Bandwidth
+   - Direct URL dengan tombol salin
+
+### 4. **Download Gambar**
+   - Tombol "Buka & Download" dengan gradient biru
+   - Tutorial download untuk PC, Android, dan iPhone
+   - Panduan lengkap step-by-step dalam bahasa Indonesia
+   - Support semua format file
+
+### 5. **Background Dinamis**
+   - Background berubah otomatis sesuai waktu:
+     - 🌅 **Pagi** (05:00 - 12:00): Cherry blossom
+     - ☀️ **Siang** (12:00 - 17:00): Sunny afternoon
+     - 🌆 **Sore** (17:00 - 20:00): Sunset
+     - 🌃 **Malam** (20:00 - 05:00): Starry night
+   - Transisi smooth setiap menit
+   - Menggunakan timezone lokal perangkat Anda
+
+## 📱 Cara Menggunakan Aplikasi
+
+### Step 1: Pilih Mode
+1. Pilih mode **SFW** (✨) atau **NSFW** (🔞)
+2. Tombol yang aktif akan berubah warna putih
+
+### Step 2: Pilih Kategori
+1. Klik dropdown "🎭 Pilih Kategori"
+2. Lihat kategori yang terorganisir A-Z
+3. Pilih kategori yang Anda inginkan
+4. Atau pilih "🎲 Random (Acak)" untuk kategori acak
+
+### Step 3: Lihat Gambar
+1. Gambar akan dimuat secara otomatis
+2. Tunggu animasi loading selesai
+3. Gambar akan muncul dengan animasi smooth
+
+### Step 4: Navigasi
+- **Gambar Baru**: Klik tombol "🔄 Gambar Baru" untuk refresh
+- **Scroll ke Bawah**: Lihat info gambar dan tutorial download
+- **Scroll ke Atas**: Klik tombol (↑) di pojok kanan bawah
+
+### Step 5: Download (Opsional)
+1. Klik tombol "⬇️ Buka & Download"
+2. Gambar terbuka di tab baru
+3. Klik kanan → "Save Image As..."
+4. Pilih lokasi penyimpanan
+5. Klik "Save"
+
+## 🎨 Penjelasan Kategori
+
+### Kategori SFW (64 total)
+Kategori dikelompokkan A-Z untuk kemudahan navigasi:
+
+**A-C**: angry, awoo, baka, bite, blowjob, blush, bonk, bored, bully, cringe, cry, cuddle
+
+**D-H**: dance, facepalm, feed, glomp, handhold, handshake, happy, highfive, hug, husbando
+
+**K-L**: kamisato-ayaka, kick, kill, kiss, kitsune, laugh, lick, lurk
+
+**M-N**: maid, marin-kitagawa, megumin, mori-calliope, neko, neko-best, nod, nom, nope
+
+**P-S**: pat, peck, poke, pout, punch, raiden-shogun, run, selfies, shinobu, shoot, shrug, slap, sleep, smile, smug, stare
+
+**T-Y**: think, thumbsup, tickle, uniform, waifu, waifu-best, wave, wink, yawn, yeet
+
+### Kategori NSFW (20 total)
+⚠️ **Peringatan**: Konten dewasa 18+
+
+Kategori terorganisir A-Z dengan pengelompokan yang rapi di dropdown.
+
+## 🎯 Tips & Trik
+
+### 💡 Tips Navigasi
+- **Gunakan tombol scroll to top** (↑) untuk cepat kembali ke atas
+- Tombol muncul otomatis saat Anda scroll ke bawah
+- Klik sekali untuk smooth scroll ke atas
+
+### 💡 Tips Kategori
+- Kategori dikelompokkan berdasarkan huruf pertama (A, B, C, dst)
+- Cari kategori favorit lebih mudah dengan sistem A-Z
+- Gunakan "Random" untuk eksplorasi kategori baru
+
+### 💡 Tips Download
+- Gunakan "Buka & Download" untuk akses cepat
+- Baca tutorial untuk panduan lengkap per device
+- Pastikan browser support download gambar
+
+### 💡 Tips Metadata
+- Klik "📊 Info Gambar" untuk lihat detail lengkap
+- Salin URL langsung dengan tombol "📋 Salin"
+- Cek kualitas gambar dari rating bintang (⭐)
+
+## 🔄 Update Terbaru (Oktober 12, 2025)
+
+✅ **Organisasi Kategori A-Z**: Semua kategori SFW dan NSFW kini terorganisir rapi dengan pengelompokan huruf A-Z di dropdown
+
+✅ **Tombol Scroll to Top**: Tombol otomatis muncul di pojok kanan bawah saat scroll ke bawah, dengan animasi smooth scroll ke atas
+
+✅ **Styling Dropdown**: Pengelompokan kategori dengan optgroup yang stylish dan mudah dibaca
+
+✅ **User Experience**: Navigasi lebih mudah dan cepat dengan sistem kategorisasi yang rapi
+
 # Recent Changes
 
 **October 12, 2025 - Latest Update**
