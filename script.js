@@ -367,7 +367,9 @@ function updateCategoryDropdown() {
     
     dropdown.innerHTML = '<option value="random">🎲 Random</option>';
     
-    categoryList.forEach(cat => {
+    const sortedCategories = [...categoryList].sort((a, b) => a.localeCompare(b));
+    
+    sortedCategories.forEach(cat => {
         const option = document.createElement('option');
         option.value = cat;
         option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
