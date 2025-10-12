@@ -367,8 +367,6 @@ function updateCategoryDropdown() {
     
     dropdown.innerHTML = '<option value="random">🎲 Random (Acak)</option>';
     
-    const staticImageCategories = ['maid', 'marin-kitagawa', 'mori-calliope', 'raiden-shogun', 'selfies', 'uniform', 'kamisato-ayaka', 'waifu', 'oppai', 'ero', 'ass', 'hentai', 'milf', 'oral', 'paizuri', 'ecchi', 'oppai-selfies', 'tentacles'];
-    
     const sortedCategories = [...categoryList].sort((a, b) => a.localeCompare(b));
     
     const groupedByLetter = {};
@@ -387,9 +385,7 @@ function updateCategoryDropdown() {
         groupedByLetter[letter].forEach(cat => {
             const option = document.createElement('option');
             option.value = cat;
-            const isStatic = staticImageCategories.includes(cat);
-            const emoji = isStatic ? '🖼️ ' : '';
-            option.textContent = `  ${emoji}${cat.charAt(0).toUpperCase() + cat.slice(1)}`;
+            option.textContent = `  ${cat.charAt(0).toUpperCase() + cat.slice(1)}`;
             optgroup.appendChild(option);
         });
         
