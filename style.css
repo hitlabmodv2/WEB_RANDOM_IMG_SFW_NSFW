@@ -334,7 +334,9 @@ header .subtitle {
 }
 
 .tutorial-content.show {
-    max-height: 600px;
+    max-height: 1200px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .tutorial-grid {
@@ -342,6 +344,7 @@ header .subtitle {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
+    max-height: 100%;
 }
 
 .tutorial-item {
