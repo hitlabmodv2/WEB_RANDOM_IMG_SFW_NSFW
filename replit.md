@@ -142,6 +142,10 @@ Kategori terorganisir A-Z dengan pengelompokan yang rapi di dropdown.
 
 ## 🔄 Update Terbaru (Oktober 12, 2025)
 
+✅ **Filter GIF untuk Gambar Static**: Waifu.im API kini otomatis exclude file GIF, hanya menampilkan gambar static PNG/JPG berkualitas tinggi
+
+✅ **Indikator Gambar Static**: Kategori yang menghasilkan gambar static (PNG/JPG) diberi emoji 🖼️ untuk memudahkan pemilihan
+
 ✅ **Organisasi Kategori A-Z**: Semua kategori SFW dan NSFW kini terorganisir rapi dengan pengelompokan huruf A-Z di dropdown
 
 ✅ **Tombol Scroll to Top**: Tombol otomatis muncul di pojok kanan bawah saat scroll ke bawah, dengan animasi smooth scroll ke atas
@@ -149,6 +153,12 @@ Kategori terorganisir A-Z dengan pengelompokan yang rapi di dropdown.
 ✅ **Styling Dropdown**: Pengelompokan kategori dengan optgroup yang stylish dan mudah dibaca
 
 ✅ **User Experience**: Navigasi lebih mudah dan cepat dengan sistem kategorisasi yang rapi
+
+### 📝 Cara Mendapatkan Gambar Static (PNG/JPG):
+- **Cari emoji 🖼️** di dropdown kategori - ini kategori yang pasti gambar static
+- **Kategori Static SFW**: maid, marin-kitagawa, mori-calliope, raiden-shogun, selfies, uniform, kamisato-ayaka, waifu
+- **Kategori Lainnya**: Sebagian besar adalah GIF animasi (reaction images)
+- **API Waifu.im**: Sudah difilter otomatis untuk exclude GIF
 
 # Recent Changes
 

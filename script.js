@@ -236,7 +236,8 @@ async function fetchImageFromAPI(mode, category) {
             
         case 'waifuIm':
             const isNsfw = mode === 'nsfw' ? 'true' : 'false';
-            url = `https://api.waifu.im/search?included_tags=${endpoint}&is_nsfw=${isNsfw}`;
+            const excludeGif = endpoint !== 'gif' ? '&excluded_files=.gif' : '';
+            url = `https://api.waifu.im/search?included_tags=${endpoint}&is_nsfw=${isNsfw}${excludeGif}`;
             response = await fetch(url);
             if (!response.ok) {
                 throw new Error(`Waifu.im API error: ${response.status}`);
@@ -366,6 +367,8 @@ function updateCategoryDropdown() {
     
     dropdown.innerHTML = '<option value="random">🎲 Random (Acak)</option>';
     
+    const staticImageCategories = ['maid', 'marin-kitagawa', 'mori-calliope', 'raiden-shogun', 'selfies', 'uniform', 'kamisato-ayaka', 'waifu', 'oppai', 'ero', 'ass', 'hentai', 'milf', 'oral', 'paizuri', 'ecchi', 'oppai-selfies', 'tentacles'];
+    
     const sortedCategories = [...categoryList].sort((a, b) => a.localeCompare(b));
     
     const groupedByLetter = {};
@@ -384,7 +387,9 @@ function updateCategoryDropdown() {
         groupedByLetter[letter].forEach(cat => {
             const option = document.createElement('option');
             option.value = cat;
-            option.textContent = `  ${cat.charAt(0).toUpperCase() + cat.slice(1)}`;
+            const isStatic = staticImageCategories.includes(cat);
+            const emoji = isStatic ? '🖼️ ' : '';
+            option.textContent = `  ${emoji}${cat.charAt(0).toUpperCase() + cat.slice(1)}`;
             optgroup.appendChild(option);
         });
         
