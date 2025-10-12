@@ -1,10 +1,19 @@
-# Overview
+# Ringkasan Proyek / Overview
 
-This Anime Gallery web application displays random anime images from external APIs, offering both SFW and NSFW modes with extensive category options. Users can refresh for new images, view detailed metadata, and download content. Built as a lightweight static site using vanilla HTML, CSS, and JavaScript, it requires no backend or database, making it easy to deploy and serve via a simple HTTP server.
+Aplikasi Anime Gallery ini menampilkan gambar anime acak dari berbagai API eksternal, menyediakan mode SFW (Safe For Work) dan NSFW (Not Safe For Work) dengan pilihan kategori yang sangat lengkap. Pengguna dapat me-refresh untuk mendapatkan gambar baru, melihat metadata detail, dan mengunduh konten. Dibangun sebagai situs statis ringan menggunakan HTML, CSS, dan JavaScript murni tanpa backend atau database, memudahkan deployment melalui HTTP server sederhana.
 
-# User Preferences
+# Preferensi Pengguna / User Preferences
 
+Gaya komunikasi: Bahasa sehari-hari yang sederhana.
 Preferred communication style: Simple, everyday language.
+
+# Perubahan Terbaru / Recent Changes
+
+**12 Oktober 2025**:
+- ✅ **Perbaikan Bug NSFW**: Memperbaiki error loading gambar di mode NSFW dengan mengubah parameter API waifu.im dari `excluded_files=.gif` menjadi `excluded_files=gif`
+- ✅ **Penambahan 24 Kategori SFW Baru**: Menambahkan versi GIF animated dari kategori populer (cuddle-gif, hug-gif, cry-gif, kiss-gif, dan lainnya) untuk memberikan lebih banyak variasi
+- ✅ **Perbaikan Bug NSFW**: Menghapus 3 kategori NSFW yang tidak valid (oppai-selfies, tentacles, gif) karena tag tidak tersedia di API
+- ✅ **Total Kategori**: Sekarang tersedia **88 kategori SFW** dan **17 kategori NSFW**
 
 # System Architecture
 
@@ -14,7 +23,132 @@ The application is a Single Page Application (SPA) built with vanilla JavaScript
 
 ## External API Integration
 
-A multi-source system integrates three primary anime image APIs: Waifu.pics, Waifu.im, and Nekos.best, covering 64 SFW and 20 NSFW categories. A smart API router dynamically selects the appropriate API based on the chosen category, with robust error handling. The system also includes comprehensive image metadata extraction (dimensions, size, format, resolution, aspect ratio, quality, load time) and transparent display of the API source.
+Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pics, Waifu.im, dan Nekos.best, mencakup **88 kategori SFW** dan **17 kategori NSFW**. Smart API router secara dinamis memilih API yang sesuai berdasarkan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
+
+### ✨ Kategori SFW (Safe For Work) - 88 Kategori
+
+#### Karakter Anime Populer
+- **waifu** (Waifu.pics) - Karakter wanita anime
+- **waifu-best** (Nekos.best) - Karakter wanita anime versi alternatif
+- **neko** (Waifu.pics) - Gadis kucing (catgirl)
+- **neko-best** (Nekos.best) - Gadis kucing versi alternatif
+- **shinobu** (Waifu.pics) - Karakter Shinobu
+- **megumin** (Waifu.pics) - Karakter Megumin
+- **maid** (Waifu.im) - Karakter pembantu/maid
+- **marin-kitagawa** (Waifu.im) - Karakter Marin Kitagawa
+- **mori-calliope** (Waifu.im) - Karakter Mori Calliope (VTuber)
+- **raiden-shogun** (Waifu.im) - Karakter Raiden Shogun (Genshin Impact)
+- **kamisato-ayaka** (Waifu.im) - Karakter Kamisato Ayaka (Genshin Impact)
+- **husbando** (Nekos.best) - Karakter pria anime
+- **kitsune** (Nekos.best) - Gadis rubah (foxgirl)
+
+#### Reaksi & Ekspresi (Gambar Statis)
+- **bully** - Mem-bully
+- **cuddle** - Berpelukan
+- **cry** - Menangis
+- **hug** - Memeluk
+- **awoo** - Ekspresi "awoo"
+- **kiss** - Mencium
+- **lick** - Menjilat
+- **pat** - Mengelus kepala
+- **smug** - Ekspresi sombong
+- **bonk** - Memukul dengan benda
+- **yeet** - Melempar
+- **blush** - Malu/tersipu
+- **smile** - Tersenyum
+- **wave** - Melambai
+- **highfive** - Tos/high five
+- **handhold** - Berpegangan tangan
+- **nom** - Menggigit makanan
+- **bite** - Menggigit
+- **glomp** - Memeluk dengan antusias
+- **slap** - Menampar
+- **kill** - Aksi membunuh (anime style)
+- **kick** - Menendang
+- **happy** - Bahagia
+- **wink** - Mengedipkan mata
+- **poke** - Mencolek
+- **dance** - Menari
+- **cringe** - Ekspresi jijik/cringe
+
+#### Reaksi & Ekspresi dari Nekos.best
+- **angry** - Marah
+- **baka** - Ekspresi "baka" (bodoh)
+- **bored** - Bosan
+- **facepalm** - Menepuk jidat
+- **feed** - Memberi makan
+- **handshake** - Berjabat tangan
+- **laugh** - Tertawa
+- **lurk** - Mengintip
+- **nod** - Mengangguk
+- **nope** - Menolak
+- **peck** - Kecupan ringan
+- **pout** - Cemberut
+- **punch** - Meninju
+- **run** - Berlari
+- **shoot** - Menembak
+- **shrug** - Mengangkat bahu
+- **sleep** - Tidur
+- **stare** - Menatap
+- **think** - Berpikir
+- **thumbsup** - Jempol ke atas
+- **tickle** - Menggelitik
+- **yawn** - Menguap
+
+#### Reaksi & Ekspresi (GIF Animated) - BARU! 🎬
+- **cuddle-gif** - Berpelukan (animasi)
+- **hug-gif** - Memeluk (animasi)
+- **cry-gif** - Menangis (animasi)
+- **kiss-gif** - Mencium (animasi)
+- **blush-gif** - Malu (animasi)
+- **smile-gif** - Tersenyum (animasi)
+- **wave-gif** - Melambai (animasi)
+- **wink-gif** - Mengedipkan mata (animasi)
+- **bite-gif** - Menggigit (animasi)
+- **poke-gif** - Mencolek (animasi)
+- **pat-gif** - Mengelus kepala (animasi)
+- **highfive-gif** - Tos (animasi)
+- **handhold-gif** - Berpegangan tangan (animasi)
+- **nom-gif** - Menggigit makanan (animasi)
+- **slap-gif** - Menampar (animasi)
+- **kick-gif** - Menendang (animasi)
+- **happy-gif** - Bahagia (animasi)
+- **dance-gif** - Menari (animasi)
+- **yeet-gif** - Melempar (animasi)
+- **smug-gif** - Ekspresi sombong (animasi)
+- **tickle-gif** - Menggelitik (animasi)
+- **thumbsup-gif** - Jempol ke atas (animasi)
+- **pout-gif** - Cemberut (animasi)
+- **baka-gif** - Ekspresi "baka" (animasi)
+
+#### Tema Khusus
+- **selfies** (Waifu.im) - Foto selfie karakter anime
+- **uniform** (Waifu.im) - Karakter dengan seragam
+
+### 🔞 Kategori NSFW (Not Safe For Work) - 17 Kategori
+
+**Peringatan**: Konten dewasa 18+. Hanya untuk pengguna dewasa.
+
+#### Dari Waifu.pics (4 kategori)
+- **waifu** - Karakter wanita dewasa
+- **neko** - Gadis kucing dewasa
+- **trap** - Karakter crossdressing
+- **blowjob** - Konten eksplisit
+
+#### Dari Waifu.im (13 kategori)
+- **oppai** - Fokus pada payudara besar
+- **ero** - Konten erotis
+- **ass** - Fokus pada pantat
+- **hentai** - Konten hentai eksplisit
+- **milf** - Karakter wanita dewasa/mature
+- **oral** - Konten oral
+- **paizuri** - Tindakan paizuri
+- **ecchi** - Konten ecchi/suggestive
+- **selfies** - Selfie dewasa
+- **uniform** - Seragam (versi dewasa)
+- **maid** - Maid (versi dewasa)
+- **marin-kitagawa** - Karakter Marin (versi dewasa)
+- **raiden-shogun** - Raiden Shogun (versi dewasa)
 
 ## Download Functionality
 

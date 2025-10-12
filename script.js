@@ -74,7 +74,31 @@ const categoryMapping = {
         'tickle': { api: 'nekosBest', endpoint: 'tickle' },
         'yawn': { api: 'nekosBest', endpoint: 'yawn' },
         'neko-best': { api: 'nekosBest', endpoint: 'neko' },
-        'waifu-best': { api: 'nekosBest', endpoint: 'waifu' }
+        'waifu-best': { api: 'nekosBest', endpoint: 'waifu' },
+        'cuddle-gif': { api: 'nekosBest', endpoint: 'cuddle' },
+        'hug-gif': { api: 'nekosBest', endpoint: 'hug' },
+        'cry-gif': { api: 'nekosBest', endpoint: 'cry' },
+        'kiss-gif': { api: 'nekosBest', endpoint: 'kiss' },
+        'blush-gif': { api: 'nekosBest', endpoint: 'blush' },
+        'smile-gif': { api: 'nekosBest', endpoint: 'smile' },
+        'wave-gif': { api: 'nekosBest', endpoint: 'wave' },
+        'wink-gif': { api: 'nekosBest', endpoint: 'wink' },
+        'bite-gif': { api: 'nekosBest', endpoint: 'bite' },
+        'poke-gif': { api: 'nekosBest', endpoint: 'poke' },
+        'pat-gif': { api: 'nekosBest', endpoint: 'pat' },
+        'highfive-gif': { api: 'nekosBest', endpoint: 'highfive' },
+        'handhold-gif': { api: 'nekosBest', endpoint: 'handhold' },
+        'nom-gif': { api: 'nekosBest', endpoint: 'nom' },
+        'slap-gif': { api: 'nekosBest', endpoint: 'slap' },
+        'kick-gif': { api: 'nekosBest', endpoint: 'kick' },
+        'happy-gif': { api: 'nekosBest', endpoint: 'happy' },
+        'dance-gif': { api: 'nekosBest', endpoint: 'dance' },
+        'yeet-gif': { api: 'nekosBest', endpoint: 'yeet' },
+        'smug-gif': { api: 'nekosBest', endpoint: 'smug' },
+        'tickle-gif': { api: 'nekosBest', endpoint: 'tickle' },
+        'thumbsup-gif': { api: 'nekosBest', endpoint: 'thumbsup' },
+        'pout-gif': { api: 'nekosBest', endpoint: 'pout' },
+        'baka-gif': { api: 'nekosBest', endpoint: 'baka' }
     },
     nsfw: {
         'waifu': { api: 'waifuPics', endpoint: 'waifu' },
@@ -93,10 +117,7 @@ const categoryMapping = {
         'uniform': { api: 'waifuIm', endpoint: 'uniform' },
         'maid': { api: 'waifuIm', endpoint: 'maid' },
         'marin-kitagawa': { api: 'waifuIm', endpoint: 'marin-kitagawa' },
-        'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' },
-        'oppai-selfies': { api: 'waifuIm', endpoint: 'oppai-selfies' },
-        'tentacles': { api: 'waifuIm', endpoint: 'tentacles' },
-        'gif': { api: 'waifuIm', endpoint: 'gif' }
+        'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' }
     }
 };
 
@@ -236,7 +257,7 @@ async function fetchImageFromAPI(mode, category) {
             
         case 'waifuIm':
             const isNsfw = mode === 'nsfw' ? 'true' : 'false';
-            const excludeGif = endpoint !== 'gif' ? '&excluded_files=.gif' : '';
+            const excludeGif = endpoint !== 'gif' ? '&excluded_files=gif' : '';
             url = `https://api.waifu.im/search?included_tags=${endpoint}&is_nsfw=${isNsfw}${excludeGif}`;
             response = await fetch(url);
             if (!response.ok) {
