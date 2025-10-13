@@ -9,6 +9,14 @@ Preferred communication style: Simple, everyday language.
 
 # Perubahan Terbaru / Recent Changes
 
+**13 Oktober 2025 - Penambahan 17 Kategori SFW GIF Baru**:
+- ✅ **17 Kategori GIF Baru**: Menambahkan versi GIF animated dari kategori yang belum ada:
+  - `lurk-gif`, `shoot-gif`, `sleep-gif`, `shrug-gif`, `stare-gif`, `think-gif`, `run-gif`
+  - `nod-gif`, `nope-gif`, `angry-gif`, `facepalm-gif`, `feed-gif`, `handshake-gif`
+  - `laugh-gif`, `punch-gif`, `yawn-gif`, `peck-gif`
+- ✅ **Total Kategori Terbaru**: Sekarang tersedia **105 kategori SFW** dan **17 kategori NSFW**
+- ✅ **Sumber API**: Semua kategori baru menggunakan Nekos.best API dengan format GIF
+
 **12 Oktober 2025 - Perbaikan Loading & Performa**:
 - ✅ **Timeout Protection**: Menambahkan timeout 15 detik untuk semua API calls agar tidak loading selamanya
 - ✅ **Pesan Loading Bertahap**: Loading message sekarang lebih informatif dengan 3 tahap:
@@ -23,7 +31,7 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Perbaikan Bug NSFW**: Memperbaiki error loading gambar di mode NSFW dengan mengubah parameter API waifu.im dari `excluded_files=.gif` menjadi `excluded_files=gif`
 - ✅ **Penambahan 24 Kategori SFW Baru**: Menambahkan versi GIF animated dari kategori populer (cuddle-gif, hug-gif, cry-gif, kiss-gif, dan lainnya) untuk memberikan lebih banyak variasi
 - ✅ **Perbaikan Bug NSFW**: Menghapus 3 kategori NSFW yang tidak valid (oppai-selfies, tentacles, gif) karena tag tidak tersedia di API
-- ✅ **Total Kategori**: Sekarang tersedia **88 kategori SFW** dan **17 kategori NSFW**
+- ✅ **Total Kategori Sebelumnya**: 88 kategori SFW dan 17 kategori NSFW
 
 # System Architecture
 
@@ -33,9 +41,9 @@ The application is a Single Page Application (SPA) built with vanilla JavaScript
 
 ## External API Integration
 
-Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pics, Waifu.im, dan Nekos.best, mencakup **88 kategori SFW** dan **17 kategori NSFW**. Smart API router secara dinamis memilih API yang sesuai berdasarkan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
+Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pics, Waifu.im, dan Nekos.best, mencakup **105 kategori SFW** dan **17 kategori NSFW**. Smart API router secara dinamis memilih API yang sesuai berdasarkan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
 
-### ✨ Kategori SFW (Safe For Work) - 88 Kategori
+### ✨ Kategori SFW (Safe For Work) - 105 Kategori
 
 #### Karakter Anime Populer
 - **waifu** (Waifu.pics) - Karakter wanita anime
@@ -130,6 +138,23 @@ Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pic
 - **thumbsup-gif** - Jempol ke atas (animasi)
 - **pout-gif** - Cemberut (animasi)
 - **baka-gif** - Ekspresi "baka" (animasi)
+- **lurk-gif** - Mengintip (animasi) 🆕
+- **shoot-gif** - Menembak (animasi) 🆕
+- **sleep-gif** - Tidur (animasi) 🆕
+- **shrug-gif** - Mengangkat bahu (animasi) 🆕
+- **stare-gif** - Menatap (animasi) 🆕
+- **think-gif** - Berpikir (animasi) 🆕
+- **run-gif** - Berlari (animasi) 🆕
+- **nod-gif** - Mengangguk (animasi) 🆕
+- **nope-gif** - Menolak (animasi) 🆕
+- **angry-gif** - Marah (animasi) 🆕
+- **facepalm-gif** - Menepuk jidat (animasi) 🆕
+- **feed-gif** - Memberi makan (animasi) 🆕
+- **handshake-gif** - Berjabat tangan (animasi) 🆕
+- **laugh-gif** - Tertawa (animasi) 🆕
+- **punch-gif** - Meninju (animasi) 🆕
+- **yawn-gif** - Menguap (animasi) 🆕
+- **peck-gif** - Kecupan ringan (animasi) 🆕
 
 #### Tema Khusus
 - **selfies** (Waifu.im) - Foto selfie karakter anime
