@@ -134,6 +134,7 @@ const categoryMapping = {
         'uniform': { api: 'waifuIm', endpoint: 'uniform' },
         'maid': { api: 'waifuIm', endpoint: 'maid' },
         'marin-kitagawa': { api: 'waifuIm', endpoint: 'marin-kitagawa' },
+        'mori-calliope': { api: 'waifuIm', endpoint: 'mori-calliope' },
         'raiden-shogun': { api: 'waifuIm', endpoint: 'raiden-shogun' }
     }
 };

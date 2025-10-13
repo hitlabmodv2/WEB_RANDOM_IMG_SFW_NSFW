@@ -9,13 +9,14 @@ Preferred communication style: Simple, everyday language.
 
 # Perubahan Terbaru / Recent Changes
 
-**13 Oktober 2025 - Penambahan 17 Kategori SFW GIF Baru**:
-- ✅ **17 Kategori GIF Baru**: Menambahkan versi GIF animated dari kategori yang belum ada:
+**13 Oktober 2025 - Penambahan Kategori Baru**:
+- ✅ **17 Kategori SFW GIF Baru**: Menambahkan versi GIF animated dari kategori yang belum ada:
   - `lurk-gif`, `shoot-gif`, `sleep-gif`, `shrug-gif`, `stare-gif`, `think-gif`, `run-gif`
   - `nod-gif`, `nope-gif`, `angry-gif`, `facepalm-gif`, `feed-gif`, `handshake-gif`
   - `laugh-gif`, `punch-gif`, `yawn-gif`, `peck-gif`
-- ✅ **Total Kategori Terbaru**: Sekarang tersedia **105 kategori SFW** dan **17 kategori NSFW**
-- ✅ **Sumber API**: Semua kategori baru menggunakan Nekos.best API dengan format GIF
+- ✅ **1 Kategori NSFW Baru**: Menambahkan `mori-calliope` (Mori Calliope dari Hololive) ke kategori NSFW dari Waifu.im API
+- ✅ **Total Kategori Terbaru**: Sekarang tersedia **105 kategori SFW** dan **18 kategori NSFW**
+- ✅ **Sumber API**: Kategori GIF baru menggunakan Nekos.best API, kategori NSFW baru dari Waifu.im
 
 **12 Oktober 2025 - Perbaikan Loading & Performa**:
 - ✅ **Timeout Protection**: Menambahkan timeout 15 detik untuk semua API calls agar tidak loading selamanya
@@ -31,7 +32,7 @@ Preferred communication style: Simple, everyday language.
 - ✅ **Perbaikan Bug NSFW**: Memperbaiki error loading gambar di mode NSFW dengan mengubah parameter API waifu.im dari `excluded_files=.gif` menjadi `excluded_files=gif`
 - ✅ **Penambahan 24 Kategori SFW Baru**: Menambahkan versi GIF animated dari kategori populer (cuddle-gif, hug-gif, cry-gif, kiss-gif, dan lainnya) untuk memberikan lebih banyak variasi
 - ✅ **Perbaikan Bug NSFW**: Menghapus 3 kategori NSFW yang tidak valid (oppai-selfies, tentacles, gif) karena tag tidak tersedia di API
-- ✅ **Total Kategori Sebelumnya**: 88 kategori SFW dan 17 kategori NSFW
+- ✅ **Total Kategori Setelah Perubahan Ini**: 88 kategori SFW dan 17 kategori NSFW
 
 # System Architecture
 
@@ -41,7 +42,7 @@ The application is a Single Page Application (SPA) built with vanilla JavaScript
 
 ## External API Integration
 
-Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pics, Waifu.im, dan Nekos.best, mencakup **105 kategori SFW** dan **17 kategori NSFW**. Smart API router secara dinamis memilih API yang sesuai berdasarkan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
+Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pics, Waifu.im, dan Nekos.best, mencakup **105 kategori SFW** dan **18 kategori NSFW**. Smart API router secara dinamis memilih API yang sesuai berdasarkan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
 
 ### ✨ Kategori SFW (Safe For Work) - 105 Kategori
 
@@ -160,7 +161,7 @@ Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pic
 - **selfies** (Waifu.im) - Foto selfie karakter anime
 - **uniform** (Waifu.im) - Karakter dengan seragam
 
-### 🔞 Kategori NSFW (Not Safe For Work) - 17 Kategori
+### 🔞 Kategori NSFW (Not Safe For Work) - 18 Kategori
 
 **Peringatan**: Konten dewasa 18+. Hanya untuk pengguna dewasa.
 
@@ -170,7 +171,7 @@ Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pic
 - **trap** - Karakter crossdressing
 - **blowjob** - Konten eksplisit
 
-#### Dari Waifu.im (13 kategori)
+#### Dari Waifu.im (14 kategori)
 - **oppai** - Fokus pada payudara besar
 - **ero** - Konten erotis
 - **ass** - Fokus pada pantat
@@ -182,7 +183,8 @@ Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pic
 - **selfies** - Selfie dewasa
 - **uniform** - Seragam (versi dewasa)
 - **maid** - Maid (versi dewasa)
-- **marin-kitagawa** - Karakter Marin (versi dewasa)
+- **marin-kitagawa** - Karakter Marin Kitagawa (versi dewasa)
+- **mori-calliope** - Karakter Mori Calliope dari Hololive (versi dewasa) 🆕
 - **raiden-shogun** - Raiden Shogun (versi dewasa)
 
 ## Download Functionality
