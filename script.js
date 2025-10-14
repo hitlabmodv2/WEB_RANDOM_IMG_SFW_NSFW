@@ -840,6 +840,7 @@ async function loadNewImage() {
     }
 }
 
+// Mode button handler - NO AUTO LOAD, MANUAL ONLY!
 document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', function() {
         document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -854,7 +855,7 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
         const loader = document.getElementById('loader');
         const changeImageBtn = document.getElementById('changeImageBtn');
         
-        // Reset UI - don't auto load image
+        // Reset UI - TIDAK AUTO LOAD GAMBAR!
         imageWrapper.classList.remove('show');
         metadataSection.classList.remove('show');
         loader.style.display = 'none';
