@@ -829,6 +829,54 @@ document.getElementById('downloadBtn').addEventListener('click', function() {
     }, 100);
 });
 
+const changeImageBtn = document.getElementById('changeImageBtn');
+if (changeImageBtn) {
+    changeImageBtn.addEventListener('click', function() {
+        if (currentCharacterImages.length <= 1) return;
+        
+        currentCharacterImageIndex = (currentCharacterImageIndex + 1) % currentCharacterImages.length;
+        
+        const animeImage = document.getElementById('animeImage');
+        const loader = document.getElementById('loader');
+        const imageWrapper = document.getElementById('imageWrapper');
+        const metadataSection = document.getElementById('metadataSection');
+        
+        loader.style.display = 'block';
+        loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar...</p>';
+        imageWrapper.classList.remove('show');
+        metadataSection.classList.remove('show');
+        
+        const loadStartTime = Date.now();
+        const imageUrl = currentCharacterImages[currentCharacterImageIndex];
+        
+        animeImage.onload = () => {
+            loader.style.display = 'none';
+            imageWrapper.classList.add('show');
+            
+            const selectedCharacter = currentCharacterResults[currentCharacterIndex];
+            if (selectedCharacter) {
+                updateMetadata(imageUrl, `${selectedCharacter.name} (${selectedCharacter.role})`, loadStartTime);
+            }
+            
+            const imageCountSpan = changeImageBtn.querySelector('.image-count');
+            if (imageCountSpan) {
+                imageCountSpan.textContent = `(${currentCharacterImageIndex + 1}/${currentCharacterImages.length})`;
+            }
+        };
+        
+        animeImage.onerror = () => {
+            currentCharacterImageIndex = (currentCharacterImageIndex - 1 + currentCharacterImages.length) % currentCharacterImages.length;
+            loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba lagi!</p>';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                imageWrapper.classList.add('show');
+            }, 2000);
+        };
+        
+        animeImage.src = imageUrl;
+    });
+}
+
 const searchAnimeBtn = document.getElementById('searchAnimeBtn');
 if (searchAnimeBtn) {
     searchAnimeBtn.addEventListener('click', async function() {
