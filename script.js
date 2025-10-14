@@ -12,6 +12,8 @@ const apiSources = {
 
 let currentCharacterResults = [];
 let currentCharacterIndex = 0;
+let currentCharacterImages = [];
+let currentCharacterImageIndex = 0;
 
 const categoryMapping = {
     sfw: {
@@ -366,25 +368,67 @@ function displayCharacterList(characters) {
     characterListContainer.style.display = 'block';
 }
 
+async function fetchCharacterPictures(malId) {
+    try {
+        await new Promise(resolve => setTimeout(resolve, 350));
+        
+        const picturesUrl = `https://api.jikan.moe/v4/characters/${malId}/pictures`;
+        const response = await fetchWithTimeout(picturesUrl);
+        
+        if (!response.ok) {
+            throw new Error(`Error mendapatkan gambar: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        if (!data.data || data.data.length === 0) {
+            return [];
+        }
+        
+        return data.data.map(item => item.jpg.image_url || item.webp.image_url).filter(url => url);
+    } catch (error) {
+        console.error('Error fetching character pictures:', error);
+        return [];
+    }
+}
+
 async function loadCharacterImage(character) {
     const loader = document.getElementById('loader');
     const imageWrapper = document.getElementById('imageWrapper');
     const animeImage = document.getElementById('animeImage');
     const metadataSection = document.getElementById('metadataSection');
+    const changeImageBtn = document.getElementById('changeImageBtn');
     
     loader.style.display = 'block';
     loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar karakter...</p>';
     imageWrapper.classList.remove('show');
     metadataSection.classList.remove('show');
+    if (changeImageBtn) changeImageBtn.style.display = 'none';
     
     const loadStartTime = Date.now();
     
-    const imageUrl = character.images.jpg.image_url || character.images.webp.image_url;
+    currentCharacterImages = await fetchCharacterPictures(character.mal_id);
+    
+    if (currentCharacterImages.length === 0) {
+        currentCharacterImages = [character.images.jpg.image_url || character.images.webp.image_url];
+    }
+    
+    currentCharacterImageIndex = 0;
+    
+    const imageUrl = currentCharacterImages[currentCharacterImageIndex];
     
     animeImage.onload = () => {
         loader.style.display = 'none';
         imageWrapper.classList.add('show');
         updateMetadata(imageUrl, `${character.name} (${character.role})`, loadStartTime);
+        
+        if (changeImageBtn && currentCharacterImages.length > 1) {
+            changeImageBtn.style.display = 'flex';
+            const imageCountSpan = changeImageBtn.querySelector('.image-count');
+            if (imageCountSpan) {
+                imageCountSpan.textContent = `(${currentCharacterImageIndex + 1}/${currentCharacterImages.length})`;
+            }
+        }
     };
     
     animeImage.onerror = () => {
