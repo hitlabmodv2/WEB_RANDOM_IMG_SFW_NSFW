@@ -121,15 +121,9 @@ header .subtitle {
     right: 0;
     background: rgba(255, 255, 255, 1);
     border-radius: 8px;
-    max-height: 250px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     z-index: 9999;
     border: 2px solid rgba(102, 126, 234, 0.3);
-    overscroll-behavior: contain;
-    scroll-behavior: smooth;
 }
 
 .anime-suggestion-item {
