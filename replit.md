@@ -9,6 +9,21 @@ Preferred communication style: Simple, everyday language.
 
 # Perubahan Terbaru / Recent Changes
 
+**14 Oktober 2025 - Enhancement Mobile UI & Autocomplete Anime Search**:
+- ✅ **Tombol Mode Lebih Compact**: Ukuran tombol SFW, NSFW, dan Anime Character dikecilkan untuk tampilan mobile (padding 8px, font 0.85rem)
+- ✅ **Fitur Ganti Gambar Karakter**: 
+  - Mengambil multiple gambar dari Jikan API endpoint `/characters/{id}/pictures`
+  - Tombol "Ganti Gambar" muncul otomatis jika karakter memiliki lebih dari 1 gambar
+  - Cycle through gambar tanpa counter untuk tampilan yang lebih clean
+- ✅ **Autocomplete Anime Search**: 
+  - Dropdown saran anime muncul saat user mengetik (minimum 2 karakter)
+  - Menampilkan 5 saran anime dengan thumbnail, judul, tipe, dan tahun
+  - Debounce 500ms untuk efisiensi API calls
+  - Rate limiting dengan delay 350ms untuk menghindari API error
+  - Click suggestion untuk langsung mencari karakter dari anime tersebut
+- ✅ **Mobile Responsive**: Semua input dan button di mode Anime Character dioptimasi untuk mobile (font size 0.85rem, padding lebih kecil)
+- ✅ **Fix UI Bug**: Gambar dan metadata sekarang otomatis hilang saat masuk ke mode Anime Character (tidak ada gambar sisa dari mode sebelumnya)
+
 **14 Oktober 2025 - Fitur Anime Character Search (v2 - Update Flow)**:
 - ✅ **Mode Anime Character Baru**: Menambahkan mode ketiga di samping SFW dan NSFW untuk mencari karakter berdasarkan judul anime
 - ✅ **Cara Kerja (Flow Baru)**: 

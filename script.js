@@ -295,10 +295,13 @@ async function fetchAnimeSuggestions(query) {
     }
     
     try {
+        await new Promise(resolve => setTimeout(resolve, 350));
+        
         const searchUrl = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=5&order_by=popularity&sort=asc`;
         const response = await fetchWithTimeout(searchUrl);
         
         if (!response.ok) {
+            console.error('Jikan API error:', response.status);
             return [];
         }
         
@@ -528,7 +531,12 @@ async function fetchAnimeCharacters() {
         throw new Error('Masukkan judul anime terlebih dahulu');
     }
     
-    return await searchAnimeByTitle(animeTitle);
+    try {
+        return await searchAnimeByTitle(animeTitle);
+    } catch (error) {
+        console.error('Error in fetchAnimeCharacters:', error.message || error);
+        throw error;
+    }
 }
 
 async function fetchImageFromAPI(mode, category) {
@@ -846,8 +854,13 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
         } else {
             const imageWrapper = document.getElementById('imageWrapper');
             const metadataSection = document.getElementById('metadataSection');
+            const loader = document.getElementById('loader');
+            const changeImageBtn = document.getElementById('changeImageBtn');
+            
             imageWrapper.classList.remove('show');
             metadataSection.classList.remove('show');
+            loader.style.display = 'none';
+            if (changeImageBtn) changeImageBtn.style.display = 'none';
         }
     });
 });
@@ -1042,8 +1055,9 @@ if (animeSearchInput) {
 document.addEventListener('click', function(e) {
     const suggestionsContainer = document.getElementById('animeSuggestions');
     const animeSearch = document.getElementById('animeSearch');
+    const animeSearchContainer = document.getElementById('animeSearchContainer');
     
-    if (suggestionsContainer && animeSearch && !suggestionsContainer.contains(e.target) && e.target !== animeSearch) {
+    if (suggestionsContainer && animeSearchContainer && !animeSearchContainer.contains(e.target)) {
         suggestionsContainer.style.display = 'none';
     }
 });
