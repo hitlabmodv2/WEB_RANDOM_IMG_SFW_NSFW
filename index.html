@@ -39,14 +39,20 @@
             </div>
 
             <div class="anime-search-container" id="animeSearchContainer" style="display: none;">
-                <label for="characterSearch">🎬 Cari Judul Anime:</label>
+                <label for="animeSearch">🎬 Cari Judul Anime:</label>
                 <div class="search-input-wrapper">
-                    <input type="text" id="characterSearch" class="character-search" placeholder="Masukkan judul anime (contoh: Naruto, One Piece, Attack on Titan)">
-                    <button class="search-btn" id="searchBtn">
+                    <input type="text" id="animeSearch" class="character-search" placeholder="Masukkan judul anime (contoh: Naruto, One Piece, Attack on Titan)">
+                    <button class="search-btn" id="searchAnimeBtn">
                         <span class="icon">🔍</span>
-                        <span>Cari</span>
+                        <span>Cari Anime</span>
                     </button>
                 </div>
+            </div>
+
+            <div class="character-list-container" id="characterListContainer" style="display: none;">
+                <label for="characterFilter">👥 Pilih Karakter:</label>
+                <input type="text" id="characterFilter" class="character-filter" placeholder="Cari karakter...">
+                <div class="character-list" id="characterList"></div>
             </div>
 
             <button class="refresh-btn" id="refreshBtn">

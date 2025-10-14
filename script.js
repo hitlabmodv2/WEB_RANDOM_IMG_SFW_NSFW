@@ -284,6 +284,8 @@ async function fetchWithTimeout(url, timeout = 15000) {
     }
 }
 
+let currentAnimeTitle = '';
+
 async function searchAnimeByTitle(animeTitle) {
     const searchUrl = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(animeTitle)}&order_by=popularity&sort=asc&limit=1`;
     const searchResponse = await fetchWithTimeout(searchUrl);
@@ -300,6 +302,7 @@ async function searchAnimeByTitle(animeTitle) {
     
     const anime = searchData.data[0];
     const animeId = anime.mal_id;
+    currentAnimeTitle = anime.title;
     
     await new Promise(resolve => setTimeout(resolve, 350));
     
@@ -320,38 +323,94 @@ async function searchAnimeByTitle(animeTitle) {
         name: item.character.name,
         images: item.character.images,
         role: item.role,
-        favorites: item.favorites || 0
+        favorites: item.favorites || 0,
+        mal_id: item.character.mal_id
     }));
     
     currentCharacterIndex = 0;
     currentApiSource = apiSources.jikan;
     
-    const firstCharacter = currentCharacterResults[0];
-    const imageUrl = firstCharacter.images.jpg.image_url || firstCharacter.images.webp.image_url;
+    return { 
+        animeTitle: anime.title,
+        characters: currentCharacterResults
+    };
+}
+
+function displayCharacterList(characters) {
+    const characterList = document.getElementById('characterList');
+    const characterListContainer = document.getElementById('characterListContainer');
     
-    if (!imageUrl) {
-        throw new Error('Gambar karakter tidak tersedia');
+    characterList.innerHTML = '';
+    
+    characters.forEach((character, index) => {
+        const item = document.createElement('div');
+        item.className = 'character-item';
+        item.dataset.index = index;
+        
+        item.innerHTML = `
+            <div class="character-name">${character.name}</div>
+            <div class="character-role">${character.role}</div>
+        `;
+        
+        item.addEventListener('click', async function() {
+            document.querySelectorAll('.character-item').forEach(i => i.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            currentCharacterIndex = parseInt(this.dataset.index);
+            await loadCharacterImage(character);
+        });
+        
+        characterList.appendChild(item);
+    });
+    
+    characterListContainer.style.display = 'block';
+}
+
+async function loadCharacterImage(character) {
+    const loader = document.getElementById('loader');
+    const imageWrapper = document.getElementById('imageWrapper');
+    const animeImage = document.getElementById('animeImage');
+    const metadataSection = document.getElementById('metadataSection');
+    
+    loader.style.display = 'block';
+    loader.innerHTML = '<div class="spinner"></div><p>Memuat gambar karakter...</p>';
+    imageWrapper.classList.remove('show');
+    metadataSection.classList.remove('show');
+    
+    const loadStartTime = Date.now();
+    
+    const imageUrl = character.images.jpg.image_url || character.images.webp.image_url;
+    
+    animeImage.onload = () => {
+        loader.style.display = 'none';
+        imageWrapper.classList.add('show');
+        updateMetadata(imageUrl, `${character.name} (${character.role})`, loadStartTime);
+    };
+    
+    animeImage.onerror = () => {
+        loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba pilih karakter lain!</p>';
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, 2000);
+    };
+    
+    animeImage.src = imageUrl;
+}
+
+async function fetchAnimeCharacters() {
+    const searchInput = document.getElementById('animeSearch');
+    const animeTitle = searchInput.value.trim();
+    
+    if (!animeTitle) {
+        throw new Error('Masukkan judul anime terlebih dahulu');
     }
     
-    return { 
-        url: imageUrl, 
-        source: apiSources.jikan,
-        characterName: firstCharacter.name,
-        animeTitle: anime.title,
-        role: firstCharacter.role
-    };
+    return await searchAnimeByTitle(animeTitle);
 }
 
 async function fetchImageFromAPI(mode, category) {
     if (mode === 'anime') {
-        const searchInput = document.getElementById('characterSearch');
-        const animeTitle = searchInput.value.trim();
-        
-        if (!animeTitle) {
-            throw new Error('Masukkan judul anime terlebih dahulu');
-        }
-        
-        return await searchAnimeByTitle(animeTitle);
+        throw new Error('Mode anime harus menggunakan character list');
     }
     
     const categoryInfo = categoryMapping[mode][category];
@@ -503,17 +562,25 @@ function updateDateTime() {
 function updateCategoryDropdown() {
     const categorySelector = document.getElementById('categorySelector');
     const animeSearchContainer = document.getElementById('animeSearchContainer');
+    const characterListContainer = document.getElementById('characterListContainer');
     const refreshBtn = document.getElementById('refreshBtn');
+    const imageWrapper = document.getElementById('imageWrapper');
+    const metadataSection = document.getElementById('metadataSection');
     
     if (currentMode === 'anime') {
         categorySelector.style.display = 'none';
         animeSearchContainer.style.display = 'block';
-        refreshBtn.querySelector('span:last-child').textContent = 'Gambar Berikutnya';
+        characterListContainer.style.display = 'none';
+        imageWrapper.classList.remove('show');
+        metadataSection.classList.remove('show');
+        refreshBtn.style.display = 'none';
         return;
     }
     
     categorySelector.style.display = 'block';
     animeSearchContainer.style.display = 'none';
+    characterListContainer.style.display = 'none';
+    refreshBtn.style.display = 'flex';
     refreshBtn.querySelector('span:last-child').textContent = 'Gambar Baru';
     
     const dropdown = document.getElementById('categoryDropdown');
@@ -718,35 +785,24 @@ document.getElementById('downloadBtn').addEventListener('click', function() {
     }, 100);
 });
 
-document.getElementById('searchBtn').addEventListener('click', async function() {
-    if (currentMode === 'anime') {
+const searchAnimeBtn = document.getElementById('searchAnimeBtn');
+if (searchAnimeBtn) {
+    searchAnimeBtn.addEventListener('click', async function() {
         const loader = document.getElementById('loader');
         const imageWrapper = document.getElementById('imageWrapper');
         const metadataSection = document.getElementById('metadataSection');
+        const characterListContainer = document.getElementById('characterListContainer');
         
         loader.style.display = 'block';
         loader.innerHTML = '<div class="spinner"></div><p>Mencari anime dan karakter...</p>';
         imageWrapper.classList.remove('show');
         metadataSection.classList.remove('show');
+        characterListContainer.style.display = 'none';
         
         try {
-            const result = await fetchImageFromAPI(currentMode, '');
-            const animeImage = document.getElementById('animeImage');
-            
-            animeImage.onload = () => {
-                loader.style.display = 'none';
-                imageWrapper.classList.add('show');
-                updateMetadata(result.url, `${result.characterName} (${result.role})`, Date.now());
-            };
-            
-            animeImage.onerror = () => {
-                loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba lagi!</p>';
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                }, 2000);
-            };
-            
-            animeImage.src = result.url;
+            const result = await fetchAnimeCharacters();
+            loader.style.display = 'none';
+            displayCharacterList(result.characters);
         } catch (error) {
             console.error('Error searching anime:', error);
             loader.innerHTML = `<p>❌ ${error.message}</p>`;
@@ -754,47 +810,55 @@ document.getElementById('searchBtn').addEventListener('click', async function() 
                 loader.style.display = 'none';
             }, 3000);
         }
-    }
-});
+    });
+}
 
-document.getElementById('characterSearch').addEventListener('keypress', async function(e) {
-    if (e.key === 'Enter' && currentMode === 'anime') {
-        const loader = document.getElementById('loader');
-        const imageWrapper = document.getElementById('imageWrapper');
-        const metadataSection = document.getElementById('metadataSection');
-        
-        loader.style.display = 'block';
-        loader.innerHTML = '<div class="spinner"></div><p>Mencari anime dan karakter...</p>';
-        imageWrapper.classList.remove('show');
-        metadataSection.classList.remove('show');
-        
-        try {
-            const result = await fetchImageFromAPI(currentMode, '');
-            const animeImage = document.getElementById('animeImage');
+const animeSearchInput = document.getElementById('animeSearch');
+if (animeSearchInput) {
+    animeSearchInput.addEventListener('keypress', async function(e) {
+        if (e.key === 'Enter') {
+            const loader = document.getElementById('loader');
+            const imageWrapper = document.getElementById('imageWrapper');
+            const metadataSection = document.getElementById('metadataSection');
+            const characterListContainer = document.getElementById('characterListContainer');
             
-            animeImage.onload = () => {
+            loader.style.display = 'block';
+            loader.innerHTML = '<div class="spinner"></div><p>Mencari anime dan karakter...</p>';
+            imageWrapper.classList.remove('show');
+            metadataSection.classList.remove('show');
+            characterListContainer.style.display = 'none';
+            
+            try {
+                const result = await fetchAnimeCharacters();
                 loader.style.display = 'none';
-                imageWrapper.classList.add('show');
-                updateMetadata(result.url, `${result.characterName} (${result.role})`, Date.now());
-            };
-            
-            animeImage.onerror = () => {
-                loader.innerHTML = '<p>❌ Gagal memuat gambar. Coba lagi!</p>';
+                displayCharacterList(result.characters);
+            } catch (error) {
+                console.error('Error searching anime:', error);
+                loader.innerHTML = `<p>❌ ${error.message}</p>`;
                 setTimeout(() => {
                     loader.style.display = 'none';
-                }, 2000);
-            };
-            
-            animeImage.src = result.url;
-        } catch (error) {
-            console.error('Error searching anime:', error);
-            loader.innerHTML = `<p>❌ ${error.message}</p>`;
-            setTimeout(() => {
-                loader.style.display = 'none';
-            }, 3000);
+                }, 3000);
+            }
         }
-    }
-});
+    });
+}
+
+const characterFilterInput = document.getElementById('characterFilter');
+if (characterFilterInput) {
+    characterFilterInput.addEventListener('input', function() {
+        const filterValue = this.value.toLowerCase();
+        const characterItems = document.querySelectorAll('.character-item');
+        
+        characterItems.forEach(item => {
+            const characterName = item.querySelector('.character-name').textContent.toLowerCase();
+            if (characterName.includes(filterValue)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+}
 
 const scrollTopBtn = document.getElementById('scrollTopBtn');
 

@@ -9,6 +9,20 @@ Preferred communication style: Simple, everyday language.
 
 # Perubahan Terbaru / Recent Changes
 
+**14 Oktober 2025 - Fitur Anime Character Search**:
+- ✅ **Mode Anime Character Baru**: Menambahkan mode ketiga di samping SFW dan NSFW untuk mencari karakter berdasarkan judul anime
+- ✅ **Cara Kerja**: 
+  1. User input judul anime (contoh: Naruto, One Piece, Attack on Titan)
+  2. Sistem mencari anime menggunakan Jikan API (MyAnimeList)
+  3. Menampilkan list karakter dari anime tersebut
+  4. Klik "Gambar Berikutnya" untuk cycle melalui karakter-karakter berbeda dari anime yang sama
+- ✅ **API Integration**: Menggunakan Jikan API v4 untuk:
+  - Search anime by title dengan sort by popularity
+  - Fetch character list dari anime yang dipilih
+  - Rate limiting dengan delay 350ms antar API calls
+- ✅ **Character Metadata**: Menampilkan nama karakter dan role (Main/Supporting) di metadata
+- ✅ **Error Handling**: Pesan error yang jelas untuk anime tidak ditemukan atau tidak ada karakter
+
 **13 Oktober 2025 - Penambahan Kategori Baru**:
 - ✅ **17 Kategori SFW GIF Baru**: Menambahkan versi GIF animated dari kategori yang belum ada:
   - `lurk-gif`, `shoot-gif`, `sleep-gif`, `shrug-gif`, `stare-gif`, `think-gif`, `run-gif`
@@ -42,7 +56,11 @@ The application is a Single Page Application (SPA) built with vanilla JavaScript
 
 ## External API Integration
 
-Sistem multi-source yang mengintegrasikan tiga API gambar anime utama: Waifu.pics, Waifu.im, dan Nekos.best, mencakup **105 kategori SFW** dan **18 kategori NSFW**. Smart API router secara dinamis memilih API yang sesuai berdasarkan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
+Sistem multi-source yang mengintegrasikan empat API gambar anime utama:
+- **Waifu.pics, Waifu.im, dan Nekos.best**: Menyediakan **105 kategori SFW** dan **18 kategori NSFW** untuk mode random
+- **Jikan API (MyAnimeList)**: Mode Anime Character untuk mencari karakter berdasarkan judul anime
+
+Smart API router secara dinamis memilih API yang sesuai berdasarkan mode dan kategori yang dipilih, dengan penanganan error yang robust. Sistem juga mencakup ekstraksi metadata gambar yang komprehensif (dimensi, ukuran, format, resolusi, aspect ratio, kualitas, waktu loading) dan menampilkan sumber API secara transparan.
 
 ### ✨ Kategori SFW (Safe For Work) - 105 Kategori
 
