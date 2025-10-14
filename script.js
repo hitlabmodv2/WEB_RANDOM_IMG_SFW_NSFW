@@ -372,6 +372,15 @@ function displayAnimeSuggestions(suggestions) {
     });
     
     suggestionsContainer.style.display = 'block';
+    
+    // Ensure scrolling works properly
+    suggestionsContainer.addEventListener('wheel', function(e) {
+        e.stopPropagation();
+    }, { passive: true });
+    
+    suggestionsContainer.addEventListener('touchmove', function(e) {
+        e.stopPropagation();
+    }, { passive: true });
 }
 
 async function searchAnimeByTitle(animeTitle) {
