@@ -9,6 +9,22 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">🎨</div>
+            <h2 class="loading-title">Anime Gallery</h2>
+            <div class="code-terminal" id="codeTerminal">
+                <div class="terminal-line">$ <span class="code-text" id="codeLine1"></span><span class="cursor">|</span></div>
+                <div class="terminal-line" id="terminalLine2" style="display: none;">$ <span class="code-text" id="codeLine2"></span></div>
+                <div class="terminal-line" id="terminalLine3" style="display: none;">$ <span class="code-text" id="codeLine3"></span></div>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+                <div class="loading-percentage" id="loadingPercentage">0%</div>
+            </div>
+        </div>
+    </div>
+
     <div class="container">
         <header>
             <h1>🎨 Anime Gallery</h1>

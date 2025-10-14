@@ -1,3 +1,73 @@
+(function() {
+    const loadingScreen = document.getElementById('loadingScreen');
+    const loadingBar = document.getElementById('loadingBar');
+    const loadingPercentage = document.getElementById('loadingPercentage');
+    const codeLine1 = document.getElementById('codeLine1');
+    const codeLine2 = document.getElementById('codeLine2');
+    const codeLine3 = document.getElementById('codeLine3');
+    const terminalLine2 = document.getElementById('terminalLine2');
+    const terminalLine3 = document.getElementById('terminalLine3');
+    
+    const codeLines = [
+        'npm install anime-gallery@latest',
+        'Initializing components... [████████████] 100%',
+        'Connected to API successfully! ✓'
+    ];
+    
+    let progress = 0;
+    let currentLine = 0;
+    let currentChar = 0;
+    
+    function typeCode() {
+        if (currentLine < codeLines.length) {
+            const line = codeLines[currentLine];
+            const targetElement = currentLine === 0 ? codeLine1 : currentLine === 1 ? codeLine2 : codeLine3;
+            
+            if (currentChar < line.length) {
+                targetElement.textContent += line[currentChar];
+                currentChar++;
+                setTimeout(typeCode, 30);
+            } else {
+                currentChar = 0;
+                currentLine++;
+                
+                if (currentLine === 1) {
+                    document.querySelector('.cursor').remove();
+                    terminalLine2.style.display = 'flex';
+                    setTimeout(typeCode, 200);
+                } else if (currentLine === 2) {
+                    terminalLine3.style.display = 'flex';
+                    setTimeout(typeCode, 200);
+                }
+            }
+        }
+    }
+    
+    typeCode();
+    
+    const loadingInterval = setInterval(() => {
+        progress += Math.random() * 12;
+        
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(loadingInterval);
+            
+            loadingBar.style.width = '100%';
+            loadingPercentage.textContent = '100%';
+            
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loadingScreen.remove();
+                }, 500);
+            }, 800);
+        } else {
+            loadingBar.style.width = progress + '%';
+            loadingPercentage.textContent = Math.floor(progress) + '%';
+        }
+    }, 100);
+})();
+
 let currentMode = 'sfw';
 let currentCategory = '';
 let isMetadataOpen = false;
