@@ -1104,4 +1104,4 @@ updateDateTime();
 setInterval(updateDateTime, 1000);
 
 updateCategoryDropdown();
-loadNewImage();
+// AUTO-LOAD DISABLED - User must manually click "Gambar Baru" button to load images
