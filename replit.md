@@ -9,18 +9,23 @@ Preferred communication style: Simple, everyday language.
 
 # Perubahan Terbaru / Recent Changes
 
-**14 Oktober 2025 - Fitur Anime Character Search**:
+**14 Oktober 2025 - Fitur Anime Character Search (v2 - Update Flow)**:
 - ✅ **Mode Anime Character Baru**: Menambahkan mode ketiga di samping SFW dan NSFW untuk mencari karakter berdasarkan judul anime
-- ✅ **Cara Kerja**: 
-  1. User input judul anime (contoh: Naruto, One Piece, Attack on Titan)
-  2. Sistem mencari anime menggunakan Jikan API (MyAnimeList)
-  3. Menampilkan list karakter dari anime tersebut
-  4. Klik "Gambar Berikutnya" untuk cycle melalui karakter-karakter berbeda dari anime yang sama
+- ✅ **Cara Kerja (Flow Baru)**: 
+  1. Klik mode "Anime Character" → **TIDAK ada gambar**, hanya tampil search box
+  2. User input judul anime (contoh: Naruto, One Piece, Attack on Titan)
+  3. Sistem mencari anime menggunakan Jikan API → menampilkan **LIST karakter** dari anime tersebut
+  4. User **pilih karakter dari list** → **BARU muncul gambar** karakter yang dipilih dengan metadata lengkap
+  5. Klik "Gambar Berikutnya" untuk cycle ke karakter lain dari list
+- ✅ **UI Features**:
+  - Character list dengan nama dan role (Main/Supporting/Background)
+  - Filter/search box untuk mencari karakter dalam list
+  - Null check untuk mencegah error pada element yang tidak ada
 - ✅ **API Integration**: Menggunakan Jikan API v4 untuk:
   - Search anime by title dengan sort by popularity
   - Fetch character list dari anime yang dipilih
   - Rate limiting dengan delay 350ms antar API calls
-- ✅ **Character Metadata**: Menampilkan nama karakter dan role (Main/Supporting) di metadata
+- ✅ **Character Metadata**: Menampilkan nama karakter dan role di metadata
 - ✅ **Error Handling**: Pesan error yang jelas untuk anime tidak ditemukan atau tidak ada karakter
 
 **13 Oktober 2025 - Penambahan Kategori Baru**:
