@@ -372,15 +372,6 @@ function displayAnimeSuggestions(suggestions) {
     });
     
     suggestionsContainer.style.display = 'block';
-    
-    // Ensure scrolling works properly
-    suggestionsContainer.addEventListener('wheel', function(e) {
-        e.stopPropagation();
-    }, { passive: true });
-    
-    suggestionsContainer.addEventListener('touchmove', function(e) {
-        e.stopPropagation();
-    }, { passive: true });
 }
 
 async function searchAnimeByTitle(animeTitle) {
@@ -858,23 +849,26 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
         currentCharacterIndex = 0;
         updateCategoryDropdown();
         
+        const imageWrapper = document.getElementById('imageWrapper');
+        const metadataSection = document.getElementById('metadataSection');
+        const loader = document.getElementById('loader');
+        const changeImageBtn = document.getElementById('changeImageBtn');
+        
+        // Reset UI - don't auto load image
+        imageWrapper.classList.remove('show');
+        metadataSection.classList.remove('show');
+        loader.style.display = 'none';
+        if (changeImageBtn) changeImageBtn.style.display = 'none';
+        
+        // Show instruction message for SFW/NSFW modes
         if (currentMode !== 'anime') {
-            loadNewImage();
-        } else {
-            const imageWrapper = document.getElementById('imageWrapper');
-            const metadataSection = document.getElementById('metadataSection');
-            const loader = document.getElementById('loader');
-            const changeImageBtn = document.getElementById('changeImageBtn');
-            
-            imageWrapper.classList.remove('show');
-            metadataSection.classList.remove('show');
-            loader.style.display = 'none';
-            if (changeImageBtn) changeImageBtn.style.display = 'none';
+            loader.style.display = 'block';
+            loader.innerHTML = '<p>📸 Pilih kategori dan klik tombol "Gambar Baru" untuk melihat gambar!</p>';
         }
     });
 });
 
-document.getElementById('categoryDropdown').addEventListener('change', loadNewImage);
+// Category dropdown - no auto load, only manual via button
 document.getElementById('refreshBtn').addEventListener('click', loadNewImage);
 document.getElementById('spoilerBtn').addEventListener('click', toggleMetadata);
 
