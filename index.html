@@ -25,7 +25,62 @@
         </div>
     </div>
 
-    <div class="container">
+    <button class="menu-button" id="menuButton">
+        <span>⋮</span>
+    </button>
+
+    <div class="menu-dropdown" id="menuDropdown">
+        <div class="menu-item" id="serverInfoBtn">
+            <span class="menu-icon">🖥️</span>
+            <span>Info Server</span>
+        </div>
+        <div class="menu-item" id="aboutBtn">
+            <span class="menu-icon">👨‍💻</span>
+            <span>Developer</span>
+        </div>
+    </div>
+
+    <div class="about-page" id="aboutPage">
+        <button class="back-button" id="backButton">
+            <span>←</span>
+            <span>Kembali</span>
+        </button>
+        <div class="about-content">
+            <div class="about-header">
+                <h1>👨‍💻 Developer Info</h1>
+            </div>
+            <div class="about-section">
+                <h2>📱 Tentang Aplikasi</h2>
+                <p><strong>Anime Gallery</strong> adalah aplikasi web untuk menampilkan gambar anime random dari berbagai API eksternal. Dibuat dengan HTML, CSS, dan JavaScript murni tanpa framework.</p>
+            </div>
+            <div class="about-section">
+                <h2>✨ Fitur Utama</h2>
+                <ul>
+                    <li>🎨 105+ Kategori SFW (Safe For Work)</li>
+                    <li>🔞 18+ Kategori NSFW (Not Safe For Work)</li>
+                    <li>🎭 Mode Anime Character Search</li>
+                    <li>📊 Metadata gambar lengkap</li>
+                    <li>📥 Download gambar berkualitas tinggi</li>
+                    <li>🌈 Dynamic background berdasarkan waktu</li>
+                </ul>
+            </div>
+            <div class="about-section">
+                <h2>🔧 Teknologi</h2>
+                <ul>
+                    <li>Frontend: HTML5, CSS3, JavaScript ES6+</li>
+                    <li>API: Waifu.pics, Waifu.im, Nekos.best, Jikan (MyAnimeList)</li>
+                    <li>Server: Node.js dengan serve package</li>
+                    <li>Design: Glassmorphism & Gradient effects</li>
+                </ul>
+            </div>
+            <div class="about-section">
+                <h2>📝 Version</h2>
+                <p>v2.5.0 - Oktober 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer">
         <header>
             <h1>🎨 Anime Gallery</h1>
             <p class="subtitle">Koleksi Gambar Anime Random</p>
@@ -267,6 +322,34 @@
     <button class="scroll-top-btn" id="scrollTopBtn">
         <span>↑</span>
     </button>
+
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="server-info-modal" id="serverInfoModal">
+        <h3>🖥️ Info Server</h3>
+        <div class="server-info-item">
+            <strong>Status:</strong> <span id="serverStatus">Online ✅</span>
+        </div>
+        <div class="server-info-item">
+            <strong>Port:</strong> <span id="serverPort">5000</span>
+        </div>
+        <div class="server-info-item">
+            <strong>API Sources:</strong>
+            <ul style="margin-top: 8px; padding-left: 20px;">
+                <li>• Waifu.pics</li>
+                <li>• Waifu.im</li>
+                <li>• Nekos.best</li>
+                <li>• Jikan (MyAnimeList)</li>
+            </ul>
+        </div>
+        <div class="server-info-item">
+            <strong>Total Kategori:</strong>
+            <ul style="margin-top: 8px; padding-left: 20px;">
+                <li>• SFW: 105 kategori</li>
+                <li>• NSFW: 18 kategori</li>
+            </ul>
+        </div>
+        <button class="close-modal-btn" id="closeModalBtn">Tutup</button>
+    </div>
 
     <script src="script.js"></script>
 </body>

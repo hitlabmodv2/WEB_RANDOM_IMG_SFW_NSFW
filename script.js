@@ -8,6 +8,8 @@
     const terminalLine2 = document.getElementById('terminalLine2');
     const terminalLine3 = document.getElementById('terminalLine3');
     
+    if (!loadingScreen) return;
+    
     const codeLines = [
         'npm install anime-gallery@latest',
         'Initializing components... [████████████] 100%',
@@ -17,28 +19,32 @@
     let progress = 0;
     let currentLine = 0;
     let currentChar = 0;
+    let isLoadingComplete = false;
     
     function typeCode() {
-        if (currentLine < codeLines.length) {
-            const line = codeLines[currentLine];
-            const targetElement = currentLine === 0 ? codeLine1 : currentLine === 1 ? codeLine2 : codeLine3;
+        if (isLoadingComplete || currentLine >= codeLines.length) return;
+        
+        const line = codeLines[currentLine];
+        const targetElement = currentLine === 0 ? codeLine1 : currentLine === 1 ? codeLine2 : codeLine3;
+        
+        if (!targetElement) return;
+        
+        if (currentChar < line.length) {
+            targetElement.textContent += line[currentChar];
+            currentChar++;
+            setTimeout(typeCode, 30);
+        } else {
+            currentChar = 0;
+            currentLine++;
             
-            if (currentChar < line.length) {
-                targetElement.textContent += line[currentChar];
-                currentChar++;
-                setTimeout(typeCode, 30);
-            } else {
-                currentChar = 0;
-                currentLine++;
-                
-                if (currentLine === 1) {
-                    document.querySelector('.cursor').remove();
-                    terminalLine2.style.display = 'flex';
-                    setTimeout(typeCode, 200);
-                } else if (currentLine === 2) {
-                    terminalLine3.style.display = 'flex';
-                    setTimeout(typeCode, 200);
-                }
+            if (currentLine === 1) {
+                const cursor = document.querySelector('.cursor');
+                if (cursor) cursor.remove();
+                if (terminalLine2) terminalLine2.style.display = 'flex';
+                setTimeout(typeCode, 200);
+            } else if (currentLine === 2) {
+                if (terminalLine3) terminalLine3.style.display = 'flex';
+                setTimeout(typeCode, 200);
             }
         }
     }
@@ -46,24 +52,32 @@
     typeCode();
     
     const loadingInterval = setInterval(() => {
+        if (isLoadingComplete) {
+            clearInterval(loadingInterval);
+            return;
+        }
+        
         progress += Math.random() * 12;
         
         if (progress >= 100) {
             progress = 100;
+            isLoadingComplete = true;
             clearInterval(loadingInterval);
             
-            loadingBar.style.width = '100%';
-            loadingPercentage.textContent = '100%';
+            if (loadingBar) loadingBar.style.width = '100%';
+            if (loadingPercentage) loadingPercentage.textContent = '100%';
             
             setTimeout(() => {
-                loadingScreen.classList.add('hidden');
+                if (loadingScreen) loadingScreen.classList.add('hidden');
                 setTimeout(() => {
-                    loadingScreen.remove();
+                    if (loadingScreen && loadingScreen.parentNode) {
+                        loadingScreen.remove();
+                    }
                 }, 500);
             }, 800);
         } else {
-            loadingBar.style.width = progress + '%';
-            loadingPercentage.textContent = Math.floor(progress) + '%';
+            if (loadingBar) loadingBar.style.width = progress + '%';
+            if (loadingPercentage) loadingPercentage.textContent = Math.floor(progress) + '%';
         }
     }, 100);
 })();
@@ -1175,3 +1189,58 @@ setInterval(updateDateTime, 1000);
 
 updateCategoryDropdown();
 // AUTO-LOAD DISABLED - User must manually click "Gambar Baru" button to load images
+
+const menuButton = document.getElementById('menuButton');
+const menuDropdown = document.getElementById('menuDropdown');
+const serverInfoBtn = document.getElementById('serverInfoBtn');
+const aboutBtn = document.getElementById('aboutBtn');
+const aboutPage = document.getElementById('aboutPage');
+const backButton = document.getElementById('backButton');
+const serverInfoModal = document.getElementById('serverInfoModal');
+const modalOverlay = document.getElementById('modalOverlay');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const mainContainer = document.getElementById('mainContainer');
+
+menuButton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menuDropdown.classList.toggle('show');
+});
+
+menuDropdown.addEventListener('click', (e) => {
+    e.stopPropagation();
+});
+
+document.addEventListener('click', (e) => {
+    if (!menuButton.contains(e.target) && !menuDropdown.contains(e.target)) {
+        menuDropdown.classList.remove('show');
+    }
+});
+
+serverInfoBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menuDropdown.classList.remove('show');
+    serverInfoModal.classList.add('show');
+    modalOverlay.classList.add('show');
+});
+
+aboutBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    menuDropdown.classList.remove('show');
+    aboutPage.classList.add('show');
+    mainContainer.style.display = 'none';
+});
+
+backButton.addEventListener('click', () => {
+    aboutPage.classList.remove('show');
+    mainContainer.style.display = 'flex';
+});
+
+closeModalBtn.addEventListener('click', () => {
+    serverInfoModal.classList.remove('show');
+    modalOverlay.classList.remove('show');
+});
+
+modalOverlay.addEventListener('click', () => {
+    serverInfoModal.classList.remove('show');
+    modalOverlay.classList.remove('show');
+});
