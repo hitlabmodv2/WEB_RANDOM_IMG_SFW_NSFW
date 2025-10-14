@@ -123,6 +123,9 @@ header .subtitle {
     border-radius: 8px;
     max-height: 250px;
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     z-index: 9999;
     border: 2px solid rgba(102, 126, 234, 0.3);
@@ -137,6 +140,7 @@ header .subtitle {
     gap: 10px;
     border-bottom: 1px solid rgba(102, 126, 234, 0.1);
     user-select: none;
+    touch-action: manipulation;
 }
 
 .anime-suggestion-item:last-child {
