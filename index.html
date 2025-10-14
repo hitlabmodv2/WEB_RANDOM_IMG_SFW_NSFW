@@ -41,12 +41,13 @@
             <div class="anime-search-container" id="animeSearchContainer" style="display: none;">
                 <label for="animeSearch">🎬 Cari Judul Anime:</label>
                 <div class="search-input-wrapper">
-                    <input type="text" id="animeSearch" class="character-search" placeholder="Masukkan judul anime (contoh: Naruto, One Piece, Attack on Titan)">
+                    <input type="text" id="animeSearch" class="character-search" placeholder="Masukkan judul anime (contoh: Naruto, One Piece, Attack on Titan)" autocomplete="off">
                     <button class="search-btn" id="searchAnimeBtn">
                         <span class="icon">🔍</span>
                         <span>Cari Anime</span>
                     </button>
                 </div>
+                <div class="anime-suggestions" id="animeSuggestions" style="display: none;"></div>
             </div>
 
             <div class="character-list-container" id="characterListContainer" style="display: none;">
@@ -76,7 +77,6 @@
                 <button class="change-image-btn" id="changeImageBtn" style="display: none;">
                     <span class="icon">🔄</span>
                     <span>Ganti Gambar</span>
-                    <span class="image-count">(1/1)</span>
                 </button>
                 
                 <button class="tutorial-btn" id="tutorialBtn">

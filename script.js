@@ -14,6 +14,7 @@ let currentCharacterResults = [];
 let currentCharacterIndex = 0;
 let currentCharacterImages = [];
 let currentCharacterImageIndex = 0;
+let animeSuggestionTimeout = null;
 
 const categoryMapping = {
     sfw: {
@@ -288,6 +289,88 @@ async function fetchWithTimeout(url, timeout = 15000) {
 
 let currentAnimeTitle = '';
 
+async function fetchAnimeSuggestions(query) {
+    if (!query || query.length < 2) {
+        return [];
+    }
+    
+    try {
+        const searchUrl = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=5&order_by=popularity&sort=asc`;
+        const response = await fetchWithTimeout(searchUrl);
+        
+        if (!response.ok) {
+            return [];
+        }
+        
+        const data = await response.json();
+        return data.data || [];
+    } catch (error) {
+        console.error('Error fetching anime suggestions:', error);
+        return [];
+    }
+}
+
+function displayAnimeSuggestions(suggestions) {
+    const suggestionsContainer = document.getElementById('animeSuggestions');
+    
+    if (!suggestions || suggestions.length === 0) {
+        suggestionsContainer.style.display = 'none';
+        return;
+    }
+    
+    suggestionsContainer.innerHTML = '';
+    
+    suggestions.forEach(anime => {
+        const item = document.createElement('div');
+        item.className = 'anime-suggestion-item';
+        
+        const imageUrl = anime.images?.jpg?.small_image_url || anime.images?.jpg?.image_url || '';
+        const year = anime.year || anime.aired?.from ? new Date(anime.aired.from).getFullYear() : 'N/A';
+        const type = anime.type || 'Unknown';
+        
+        item.innerHTML = `
+            ${imageUrl ? `<img src="${imageUrl}" alt="${anime.title}" onerror="this.style.display='none'">` : ''}
+            <div class="anime-suggestion-info">
+                <div class="anime-suggestion-title">${anime.title}</div>
+                <div class="anime-suggestion-meta">${type} • ${year}</div>
+            </div>
+        `;
+        
+        item.addEventListener('click', async function() {
+            const animeSearchInput = document.getElementById('animeSearch');
+            animeSearchInput.value = anime.title;
+            suggestionsContainer.style.display = 'none';
+            
+            const loader = document.getElementById('loader');
+            const imageWrapper = document.getElementById('imageWrapper');
+            const metadataSection = document.getElementById('metadataSection');
+            const characterListContainer = document.getElementById('characterListContainer');
+            
+            loader.style.display = 'block';
+            loader.innerHTML = '<div class="spinner"></div><p>Mencari karakter dari ' + anime.title + '...</p>';
+            imageWrapper.classList.remove('show');
+            metadataSection.classList.remove('show');
+            characterListContainer.style.display = 'none';
+            
+            try {
+                const result = await searchAnimeByTitle(anime.title);
+                loader.style.display = 'none';
+                displayCharacterList(result.characters);
+            } catch (error) {
+                console.error('Error:', error);
+                loader.innerHTML = `<p>❌ ${error.message}</p>`;
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 3000);
+            }
+        });
+        
+        suggestionsContainer.appendChild(item);
+    });
+    
+    suggestionsContainer.style.display = 'block';
+}
+
 async function searchAnimeByTitle(animeTitle) {
     const searchUrl = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(animeTitle)}&order_by=popularity&sort=asc&limit=1`;
     const searchResponse = await fetchWithTimeout(searchUrl);
@@ -424,10 +507,6 @@ async function loadCharacterImage(character) {
         
         if (changeImageBtn && currentCharacterImages.length > 1) {
             changeImageBtn.style.display = 'flex';
-            const imageCountSpan = changeImageBtn.querySelector('.image-count');
-            if (imageCountSpan) {
-                imageCountSpan.textContent = `(${currentCharacterImageIndex + 1}/${currentCharacterImages.length})`;
-            }
         }
     };
     
@@ -857,11 +936,6 @@ if (changeImageBtn) {
             if (selectedCharacter) {
                 updateMetadata(imageUrl, `${selectedCharacter.name} (${selectedCharacter.role})`, loadStartTime);
             }
-            
-            const imageCountSpan = changeImageBtn.querySelector('.image-count');
-            if (imageCountSpan) {
-                imageCountSpan.textContent = `(${currentCharacterImageIndex + 1}/${currentCharacterImages.length})`;
-            }
         };
         
         animeImage.onerror = () => {
@@ -907,8 +981,30 @@ if (searchAnimeBtn) {
 
 const animeSearchInput = document.getElementById('animeSearch');
 if (animeSearchInput) {
+    animeSearchInput.addEventListener('input', async function(e) {
+        const query = e.target.value.trim();
+        const suggestionsContainer = document.getElementById('animeSuggestions');
+        
+        if (animeSuggestionTimeout) {
+            clearTimeout(animeSuggestionTimeout);
+        }
+        
+        if (query.length < 2) {
+            suggestionsContainer.style.display = 'none';
+            return;
+        }
+        
+        animeSuggestionTimeout = setTimeout(async () => {
+            const suggestions = await fetchAnimeSuggestions(query);
+            displayAnimeSuggestions(suggestions);
+        }, 500);
+    });
+    
     animeSearchInput.addEventListener('keypress', async function(e) {
         if (e.key === 'Enter') {
+            const suggestionsContainer = document.getElementById('animeSuggestions');
+            suggestionsContainer.style.display = 'none';
+            
             const loader = document.getElementById('loader');
             const imageWrapper = document.getElementById('imageWrapper');
             const metadataSection = document.getElementById('metadataSection');
@@ -933,7 +1029,24 @@ if (animeSearchInput) {
             }
         }
     });
+    
+    animeSearchInput.addEventListener('focus', async function() {
+        const query = this.value.trim();
+        if (query.length >= 2) {
+            const suggestions = await fetchAnimeSuggestions(query);
+            displayAnimeSuggestions(suggestions);
+        }
+    });
 }
+
+document.addEventListener('click', function(e) {
+    const suggestionsContainer = document.getElementById('animeSuggestions');
+    const animeSearch = document.getElementById('animeSearch');
+    
+    if (suggestionsContainer && animeSearch && !suggestionsContainer.contains(e.target) && e.target !== animeSearch) {
+        suggestionsContainer.style.display = 'none';
+    }
+});
 
 const characterFilterInput = document.getElementById('characterFilter');
 if (characterFilterInput) {
