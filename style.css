@@ -98,7 +98,6 @@ header .subtitle {
 
 .anime-search-container {
     margin-bottom: 15px;
-    position: relative;
 }
 
 .anime-search-container label {
@@ -114,17 +113,13 @@ header .subtitle {
 }
 
 .anime-suggestions {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
     background: rgba(255, 255, 255, 1);
     border-radius: 8px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    z-index: 9999;
     border: 2px solid rgba(102, 126, 234, 0.3);
     max-height: 300px;
     overflow-y: auto;
+    margin-top: 8px;
 }
 
 .anime-suggestion-item {
