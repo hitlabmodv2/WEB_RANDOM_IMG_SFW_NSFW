@@ -67,7 +67,7 @@ send_telegram() {
   if [ -n "$_markup" ]; then
     curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
       -H "Content-Type: application/json" \
-      -d "{\"chat_id\":\"${TG_CHAT_ID}\",\"parse_mode\":\"HTML\",\"text\":$(printf '%s' "$_text" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '"%s"' "$_text"),\"reply_markup\":${_markup}}" \
+      -d "{\"chat_id\":\"${TG_CHAT_ID}\",\"parse_mode\":\"HTML\",\"text\":$(printf '%s' "$_text" | jq -Rs . 2>/dev/null || printf '"%s"' "$_text"),\"reply_markup\":${_markup}}" \
       >/dev/null 2>&1 &
   else
     curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
@@ -86,7 +86,7 @@ send_telegram_photo() {
   local _markup="${3:-}"
   [ -z "$TG_TOKEN" ] || [ -z "$TG_CHAT_ID" ] && return 0
   local _cap_json
-  _cap_json=$(printf '%s' "$_caption" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))' 2>/dev/null || printf '"%s"' "$_caption")
+  _cap_json=$(printf '%s' "$_caption" | jq -Rs . 2>/dev/null || printf '"%s"' "$_caption")
   if [ -n "$_markup" ]; then
     curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendPhoto" \
       -H "Content-Type: application/json" \
@@ -1230,14 +1230,9 @@ setup_branch_ruleset() {
     -H "Accept: application/vnd.github+json" 2>/dev/null)
 
   local _found
-  _found=$(python3 -c "
-import json,sys
-try:
-  data=json.load(sys.stdin)
-  name='''${_ruleset_name}'''
-  print('yes' if any(r.get('name')==name for r in (data if isinstance(data,list) else [])) else 'no')
-except: print('no')
-" <<< "$_existing" 2>/dev/null)
+  _found=$(printf '%s' "$_existing" | jq -r --arg name "${_ruleset_name}" \
+    'if type=="array" then (map(select(.name==$name)) | length > 0) | if . then "yes" else "no" end else "no" end' \
+    2>/dev/null || echo "no")
 
   if [ "$_found" = "yes" ]; then
     touch "$_flag_file"
@@ -1246,26 +1241,11 @@ except: print('no')
 
   # Buat ruleset baru
   local _payload
-  _payload=$(python3 -c "
-import json
-print(json.dumps({
-  'name': '${_ruleset_name}',
-  'target': 'branch',
-  'enforcement': 'active',
-  'bypass_actors': [
-    {'actor_id': 5, 'actor_type': 'RepositoryRole', 'bypass_mode': 'always'}
-  ],
-  'conditions': {
-    'ref_name': {
-      'include': ['refs/heads/${_branch}'],
-      'exclude': []
-    }
-  },
-  'rules': [
-    {'type': 'deletion'},
-    {'type': 'non_fast_forward'}
-  ]
-}))" 2>/dev/null)
+  _payload=$(jq -n \
+    --arg name "${_ruleset_name}" \
+    --arg branch "${_branch}" \
+    '{name:$name,target:"branch",enforcement:"active",bypass_actors:[{actor_id:5,actor_type:"RepositoryRole",bypass_mode:"always"}],conditions:{ref_name:{include:["refs/heads/"+$branch],exclude:[]}},rules:[{type:"deletion"},{type:"non_fast_forward"}]}' \
+    2>/dev/null)
 
   [ -z "$_payload" ] && return 1
 
@@ -1278,11 +1258,7 @@ print(json.dumps({
     -d "$_payload" 2>/dev/null)
 
   local _id
-  _id=$(python3 -c "
-import json,sys
-try: print(json.loads(sys.stdin.read()).get('id',''))
-except: print('')
-" <<< "$_resp" 2>/dev/null)
+  _id=$(printf '%s' "$_resp" | jq -r '.id // empty' 2>/dev/null)
 
   if [ -n "$_id" ]; then
     echo -e "  ${C_GREEN}🛡️  Branch ruleset dibuat:${C_RESET} ${C_DIM}\"${_ruleset_name}\" (id: ${_id})${C_RESET}"
@@ -1868,14 +1844,10 @@ buat_issue_commit() {
   _clean_title=$(echo "$_title" | sed -E 's/ \(#[0-9]+\)$//')
 
   local _payload _resp _no
-  _payload=$(python3 -c "
-import json,sys
-title=sys.argv[1]
-print(json.dumps({
-  'title': title,
-  'labels': ['enhancement'],
-  'body': '📝 Issue otomatis untuk commit tracking.\n\n> Dibuat oleh push.sh — Bang Wily'
-}))" "$_clean_title" 2>/dev/null)
+  _payload=$(jq -n \
+    --arg title "${_clean_title}" \
+    '{title:$title,labels:["enhancement"],body:"📝 Issue otomatis untuk commit tracking.\n\n> Dibuat oleh push.sh — Bang Wily"}' \
+    2>/dev/null)
 
   [ -z "$_payload" ] && { next_commit_no; return; }
 
@@ -1886,11 +1858,7 @@ print(json.dumps({
     -H "Content-Type: application/json" \
     -d "$_payload" 2>/dev/null)
 
-  _no=$(python3 -c "
-import json,sys
-try: print(json.loads(sys.stdin.read()).get('number',''))
-except: print('')
-" <<< "$_resp" 2>/dev/null)
+  _no=$(printf '%s' "$_resp" | jq -r '.number // empty' 2>/dev/null)
 
   if [ -n "$_no" ] && [ "$_no" -gt 0 ] 2>/dev/null; then
     echo "$_no"
@@ -1960,11 +1928,7 @@ auto_create_pr() {
     -H "Authorization: token ${TOKEN}" \
     -H "Accept: application/vnd.github+json" 2>/dev/null)
   local _base_exists
-  _base_exists=$(python3 -c "
-import json,sys
-try: print('yes' if 'name' in json.loads(sys.stdin.read()) else 'no')
-except: print('no')
-" <<< "$_base_check" 2>/dev/null)
+  _base_exists=$(printf '%s' "$_base_check" | jq -r 'if type=="object" and .name then "yes" else "no" end' 2>/dev/null || echo "no")
   if [ "$_base_exists" != "yes" ]; then
     echo -e "  ${C_YELLOW}⚠️  Auto PR skip: base branch '${_base}' tidak ditemukan di remote.${C_RESET}" \
       "${C_DIM}(Ubah setting via menu [a])${C_RESET}"
@@ -1978,11 +1942,7 @@ except: print('no')
     -H "Authorization: token ${TOKEN}" \
     -H "Accept: application/vnd.github+json" 2>/dev/null)
   local _ahead
-  _ahead=$(python3 -c "
-import json,sys
-try: print(json.loads(sys.stdin.read()).get('ahead_by', 0))
-except: print(0)
-" <<< "$_compare_json" 2>/dev/null)
+  _ahead=$(printf '%s' "$_compare_json" | jq -r '.ahead_by // 0' 2>/dev/null || echo 0)
   if [ "${_ahead:-0}" -eq 0 ]; then
     echo -e "  ${C_DIM}ℹ️  Auto PR skip: branch '${_head}' tidak ada commit beda dari '${_base}'.${C_RESET}"
     return 0
@@ -1996,20 +1956,8 @@ except: print(0)
     -H "Accept: application/vnd.github+json" 2>/dev/null)
 
   local _pr_url _pr_no
-  _pr_url=$(python3 -c "
-import json,sys
-try:
-  a=json.loads(sys.stdin.read())
-  print(a[0]['html_url'] if a else '')
-except: print('')
-" <<< "$_existing_json" 2>/dev/null)
-  _pr_no=$(python3 -c "
-import json,sys
-try:
-  a=json.loads(sys.stdin.read())
-  print(a[0]['number'] if a else '')
-except: print('')
-" <<< "$_existing_json" 2>/dev/null)
+  _pr_url=$(printf '%s' "$_existing_json" | jq -r '.[0].html_url // empty' 2>/dev/null)
+  _pr_no=$(printf '%s' "$_existing_json" | jq -r '.[0].number // empty' 2>/dev/null)
 
   if [ -n "$_pr_url" ]; then
     # PR sudah ada — tampilkan saja
@@ -2027,15 +1975,13 @@ except: print('')
   # ── Buat PR baru ──
   local _pr_body="Auto-PR dari \`push.sh\` — commit terbaru di branch \`${_head}\` siap di-merge ke \`${_base}\`."
   local _payload
-  _payload=$(python3 -c "
-import json,sys
-print(json.dumps({
-  'title': sys.argv[1],
-  'head':  sys.argv[2],
-  'base':  sys.argv[3],
-  'body':  sys.argv[4],
-  'draft': sys.argv[5] == 'true'
-}))" "$_title" "$_head" "$_base" "$_pr_body" "$_pr_draft" 2>/dev/null)
+  _payload=$(jq -n \
+    --arg title "$_title" \
+    --arg head "$_head" \
+    --arg base "$_base" \
+    --arg body "$_pr_body" \
+    --argjson draft "$( [ "$_pr_draft" = "true" ] && echo true || echo false )" \
+    '{title:$title,head:$head,base:$base,body:$body,draft:$draft}' 2>/dev/null)
 
   [ -z "$_payload" ] && return 1
 
@@ -2047,16 +1993,8 @@ print(json.dumps({
     -H "Content-Type: application/json" \
     -d "$_payload" 2>/dev/null)
 
-  _pr_url=$(python3 -c "
-import json,sys
-try: print(json.loads(sys.stdin.read()).get('html_url',''))
-except: print('')
-" <<< "$_resp" 2>/dev/null)
-  _pr_no=$(python3 -c "
-import json,sys
-try: print(json.loads(sys.stdin.read()).get('number',''))
-except: print('')
-" <<< "$_resp" 2>/dev/null)
+  _pr_url=$(printf '%s' "$_resp" | jq -r '.html_url // empty' 2>/dev/null)
+  _pr_no=$(printf '%s' "$_resp" | jq -r '.number // empty' 2>/dev/null)
 
   if [ -n "$_pr_url" ]; then
     echo -e "  ${C_GREEN}🔀 PR baru dibuat:${C_RESET} ${C_BLUE}${_pr_url}${C_RESET}"
@@ -2072,19 +2010,9 @@ except: print('')
 
   # Error — tampilkan message + detail errors[] dari GitHub
   local _err
-  _err=$(python3 -c "
-import json,sys
-try:
-  r=json.loads(sys.stdin.read())
-  msg=r.get('message','unknown error')
-  errs=r.get('errors',[])
-  detail='; '.join(
-    e.get('message','') or e.get('field','') or str(e)
-    for e in errs if e
-  )
-  print(msg + (' — ' + detail if detail else ''))
-except: print('unknown error')
-" <<< "$_resp" 2>/dev/null)
+  _err=$(printf '%s' "$_resp" | jq -r \
+    '(.message // "unknown error") + (if (.errors | length) > 0 then " — " + ([.errors[] | (.message // .field // "")] | join("; ")) else "" end)' \
+    2>/dev/null || echo "unknown error")
   echo -e "  ${C_YELLOW}⚠️  Auto PR gagal: ${_err}${C_RESET}"
   return 1
 }
@@ -8044,19 +7972,9 @@ action_switch_repo() {
   local _sr_api_err=""
   while IFS= read -r r; do
     [ -n "$r" ] && repos+=("$r")
-  done < <(printf '%s' "$_sr_raw" | python3 -c '
-import json,sys
-try:
-  data=json.load(sys.stdin)
-  if isinstance(data, list):
-    for r in data:
-      n=r.get("full_name","")
-      if n: print(n)
-  else:
-    msg=data.get("message","")
-    if msg: print("__ERR__:" + msg)
-except: pass
-' 2>/dev/null)
+  done < <(printf '%s' "$_sr_raw" | jq -r \
+    'if type=="array" then .[].full_name // empty else "__ERR__:" + (.message // "unknown error") end' \
+    2>/dev/null)
 
   # Cek apakah output adalah error message dari API
   if [ "${#repos[@]}" -eq 1 ] && [[ "${repos[0]}" == __ERR__:* ]]; then
@@ -8268,7 +8186,7 @@ _sr_apply_switch() {
     -H "Accept: application/vnd.github+json" \
     -H "X-GitHub-Api-Version: 2022-11-28" \
     "https://api.github.com/repos/${_new_user}/${_new_repo}" 2>/dev/null \
-    | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("default_branch",""))' 2>/dev/null)
+    | jq -r '.default_branch // empty' 2>/dev/null)
 
   # Fallback: pakai git ls-remote kalau API gagal
   if [ -z "$_new_default" ]; then

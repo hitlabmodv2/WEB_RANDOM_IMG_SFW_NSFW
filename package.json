@@ -8,8 +8,10 @@
     "dev": "serve . -p 3000"
   },
   "dependencies": {
+    "curl-cffi": "^0.1.50",
     "express": "^5.2.1",
     "got-scraping": "^4.2.1",
+    "node-curl-impersonate": "^1.5.4",
     "serve": "^14.2.1",
     "wreq-js": "^2.3.1"
   },

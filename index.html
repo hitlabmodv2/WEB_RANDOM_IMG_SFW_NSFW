@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waifu Gallery 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">🌸</span>
+        <span class="brand-name">Waifu<span class="brand-accent">Gallery</span></span>
+      </div>
+      <div class="header-controls">
+        <button id="btn-mode" class="mode-toggle" title="Toggle SFW/NSFW">
+          <span id="mode-label">SFW</span>
+        </button>
+        <button id="btn-hamburger" class="hamburger" aria-label="Filter">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layout Wrapper -->
+  <div class="layout">
+
+    <!-- Sidebar / Drawer -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2>Filter</h2>
+        <button id="btn-close-sidebar" class="close-sidebar">✕</button>
+      </div>
+
+      <!-- Orientation -->
+      <div class="filter-section">
+        <h3>Orientasi</h3>
+        <div class="pill-group" id="orientation-group">
+          <button class="pill active" data-val="">Semua</button>
+          <button class="pill" data-val="LANDSCAPE">Landscape</button>
+          <button class="pill" data-val="PORTRAIT">Portrait</button>
+          <button class="pill" data-val="SQUARE">Square</button>
+        </div>
+      </div>
+
+      <!-- Format -->
+      <div class="filter-section">
+        <h3>Format</h3>
+        <div class="pill-group" id="format-group">
+          <button class="pill active" data-val="">Semua</button>
+          <button class="pill" data-val="jpg,jpeg,png,webp">Gambar</button>
+          <button class="pill" data-val="gif">GIF</button>
+        </div>
+      </div>
+
+      <!-- Tags SFW -->
+      <div class="filter-section" id="tags-sfw-section">
+        <h3>Tag SFW <span class="hint">(klik pilih)</span></h3>
+        <div class="pill-group wrap" id="tags-sfw"></div>
+      </div>
+
+      <!-- Tags NSFW (hidden by default) -->
+      <div class="filter-section hidden" id="tags-nsfw-section">
+        <h3>Tag NSFW <span class="hint">(klik pilih)</span></h3>
+        <div class="pill-group wrap" id="tags-nsfw"></div>
+      </div>
+
+      <button id="btn-reset" class="btn-reset">🔄 Reset Filter</button>
+      <button id="btn-apply" class="btn-apply">✅ Terapkan</button>
+    </aside>
+
+    <!-- Overlay for mobile drawer -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- Active filter chips -->
+      <div id="active-filters" class="active-filters"></div>
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <span id="status-text">Memuat gambar…</span>
+        <button id="btn-shuffle" class="btn-icon" title="Shuffle / Acak">🔀 Acak</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="gallery" class="gallery"></div>
+
+      <!-- Load more -->
+      <div id="load-more-wrap" class="load-more-wrap hidden">
+        <button id="btn-load-more" class="btn-load-more">Muat Lebih Banyak</button>
+      </div>
+
+      <!-- Spinner -->
+      <div id="spinner" class="spinner hidden">
+        <div class="spinner-ring"></div>
+        <p>Memuat…</p>
+      </div>
+
+      <!-- Error -->
+      <div id="error-box" class="error-box hidden">
+        <p>😢 Gagal memuat gambar. Coba lagi.</p>
+        <button id="btn-retry">Coba Lagi</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-backdrop" id="lb-backdrop"></div>
+    <div class="lightbox-content">
+      <button class="lb-close" id="lb-close">✕</button>
+      <img id="lb-img" src="" alt="preview" />
+      <div class="lb-info">
+        <div class="lb-tags" id="lb-tags"></div>
+        <div class="lb-actions">
+          <a id="lb-source" href="#" target="_blank" rel="noopener" class="btn-lb">🔗 Sumber</a>
+          <a id="lb-download" href="#" target="_blank" rel="noopener" class="btn-lb">⬇️ Unduh</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
